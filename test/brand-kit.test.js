@@ -77,6 +77,5 @@ test("name rules give the method name, casing, slug and definition", () => {
   assert.match(html, /<code>Forward check<\/code>/);
   assert.match(html, /<code>forward-check<\/code>/);
   assert.match(html, /Once a week, check what happened against the plan\./);
-  assert.doesNotMatch(html.replace(/<li><strong>Method:</strong>[^
-]*/, ""), /forward check|Forward Check/);
+  assert.doesNotMatch(html.replace(/<li><strong>Method:<\/strong>.*/, ""), /forward check|Forward Check/);
 });
