@@ -20,7 +20,7 @@ test("two-row tier table names both tiers", () => {
   assert.ok(section.includes("Desktop / self-host"));
   assert.ok(section.includes("Can't read it."));
   assert.ok(section.includes("Hosted"));
-  assert.ok(section.includes("Won't read it."));
+  assert.ok(section.includes("Not built to read it."));
   assert.ok(section.includes("not available yet"));
 });
 
@@ -37,4 +37,11 @@ test("SimpleFIN line", () => {
 
 test("no end-to-end encryption claim on the site", () => {
   assert.doesNotMatch(html, /end-to-end/i);
+});
+
+test("no page promises we won't read data", () => {
+  for (const f of fs.readdirSync(path.join(__dirname, "..")).filter((n) => n.endsWith(".html"))) {
+    const text = fs.readFileSync(path.join(__dirname, "..", f), "utf8").replace(/&rsquo;/g, "'");
+    assert.doesNotMatch(text, /won't read it|don't read the count/i, f);
+  }
 });

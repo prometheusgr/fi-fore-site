@@ -36,7 +36,8 @@ test("ask page is honest about mail routing and download counts", () => {
   const text = textOf(read("ask.html"));
   assert.match(text, /Cloudflare Email Routing/);
   assert.match(text, /GitHub counts (release )?downloads/i);
-  assert.match(text, /don't read the count/i);
+  assert.doesNotMatch(text, /don't read the count/i);
+  assert.match(text, /keeps its own server logs/i);
   assert.match(text, /no (public )?(list|vote)/i);
 });
 

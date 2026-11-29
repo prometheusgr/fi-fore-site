@@ -25,8 +25,7 @@ const FOOTER = `<footer class="site-footer">
     <p>&copy; 2026 fi-fore. Your money plan for tomorrow, checked against today.</p>
     <p id="no-trackers">
       This site uses no trackers, cookies or analytics. Downloads are hosted on
-      GitHub, which counts them. We don't read the count. GitHub Pages keeps
-      its own server logs.
+      GitHub, which counts them. GitHub Pages keeps its own server logs.
     </p>
     <p>
       <a href="/compare.html">How fi-fore compares</a> &middot;
