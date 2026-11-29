@@ -13,7 +13,8 @@ const BANNED = /(?<![\w.-])(should(n['’]t)?|try|consider(ing)?|cut(ting)?|redu
 
 test("hero names the daily job: planned or not, the split ahead, and free on your machine", () => {
   const text = textOf(hero);
-  assert.match(text, /Each day fi-fore shows which charges you planned and which you didn't/);
+  assert.match(text, /Each day, see which charges you planned and whether the months ahead still balance\./);
+  assert.match(text, /needs, wants and savings/i);
   assert.match(text, /50\/30\/20/);
   assert.match(text, /months ahead/i);
   assert.doesNotMatch(text, /checked every week|on the future too/i);
