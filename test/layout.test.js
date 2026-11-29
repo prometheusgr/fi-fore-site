@@ -16,6 +16,10 @@ test("site has a 404 page", () => {
   assert.ok(pages().includes("404.html"));
 });
 
+test("site has no separate changelog page; Download carries the full changelog", () => {
+  assert.ok(!pages().includes("changelog.html"));
+});
+
 for (const page of pages()) {
   test(`${page} header, footer and css match the shared layout`, () => {
     const html = read(page);
@@ -41,9 +45,10 @@ test("every page carries byte-identical header and footer", () => {
 test("header links Privacy to the home page section from any page", () => {
   const header = block(read("download.html"), "<!-- layout:header -->", "<!-- /layout:header -->");
   assert.match(header, /href="\/index\.html#privacy"/);
-  for (const href of ["/compare.html", "/values.html", "/changelog.html", "/download.html"]) {
+  for (const href of ["/compare.html", "/values.html", "/download.html"]) {
     assert.ok(header.includes(`href="${href}"`), href);
   }
+  assert.ok(!header.includes("/changelog.html"), "release notes live on Download, not a separate page");
   assert.match(header, /class="site-download"/);
 });
 
