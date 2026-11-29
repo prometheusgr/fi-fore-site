@@ -54,6 +54,6 @@ test("home copy passes the voice guard and makes no unmeasured claims", () => {
 
 test("home body carries no screenshots or third-party images", () => {
   for (const [, src] of body.matchAll(/<img\b[^>]*src="([^"]+)"/g)) {
-    assert.strictEqual(src, "fi-fore_icon_1024x1024.png");
+    assert.strictEqual(src, "/brand/mark.svg");
   }
 });
