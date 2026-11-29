@@ -31,6 +31,7 @@ const FOOTER = `<footer class="site-footer">
     <p>
       <a href="/compare.html">How fi-fore compares</a> &middot;
       <a href="/values.html">What we won&rsquo;t trade</a> &middot;
+      <a href="/brand.html">Brand kit</a> &middot;
       <a href="/ask.html">We don't track you, so tell us</a>
     </p>
   </footer>`;
