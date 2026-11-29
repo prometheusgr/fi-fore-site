@@ -71,3 +71,12 @@ test("no third-party hosts in brand.html except the repo links", () => {
   const hosts = [...read("brand.html").matchAll(/https?:\/\/([^/"'\s)]+)/g)].map((m) => m[1]);
   for (const h of hosts) assert.ok(["fi-fore.com", "github.com"].includes(h), h);
 });
+
+test("name rules give the method name, casing, slug and definition", () => {
+  const html = read("brand.html");
+  assert.match(html, /<code>Forward check<\/code>/);
+  assert.match(html, /<code>forward-check<\/code>/);
+  assert.match(html, /Once a week, check what happened against the plan\./);
+  assert.doesNotMatch(html.replace(/<li><strong>Method:</strong>[^
+]*/, ""), /forward check|Forward Check/);
+});

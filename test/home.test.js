@@ -57,3 +57,12 @@ test("home body carries no screenshots or third-party images", () => {
     assert.strictEqual(src, "/brand/mark.svg");
   }
 });
+
+test("weekly check-in section names the Forward check once, with its definition and casing", () => {
+  const section = body.match(/<section id="weekly-check-in"[\s\S]*?<\/section>/)[0];
+  const text = textOf(section);
+  assert.strictEqual((text.match(/Forward check/g) || []).length, 1);
+  assert.match(text, /Once a week, check what happened against the plan\./);
+  assert.doesNotMatch(textOf(body), /forward check|Forward Check/);
+  assert.match(textOf(section), /check-in strip/);
+});
