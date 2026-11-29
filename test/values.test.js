@@ -13,7 +13,6 @@ const VALUES = [
   "The free core is the product",
   "Leaving is trivial",
   "Open by default",
-  "AI serves, never decides",
   "We ask, we don't watch",
 ];
 
@@ -21,10 +20,10 @@ test("values.html exists", () => {
   assert.ok(fs.existsSync(path.join(root, "values.html")));
 });
 
-test("lists exactly the eight values, each with a proof link", () => {
+test("lists exactly the seven values, each with a proof link", () => {
   const html = read("values.html");
   const items = html.match(/<li class="value">[\s\S]*?<\/li>/g) || [];
-  assert.strictEqual(items.length, 8);
+  assert.strictEqual(items.length, VALUES.length);
   VALUES.forEach((name, i) => {
     assert.ok(items[i].replace(/&rsquo;/g, "'").includes(`<h2>${name}</h2>`), name);
     assert.match(items[i], /<a class="proof" href="[^"#][^"]*"/, `${name} proof link`);
@@ -52,4 +51,11 @@ test("values page has no images, no prescriptive words, no open-source claim as 
   const text = html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ");
   assert.doesNotMatch(text, /\b(should|must|best|worst|avoid|beats)\b/i);
   assert.match(text, /not public yet/);
+});
+
+test("no AI value until an AI feature ships, and the count reads seven", () => {
+  const html = read("values.html");
+  assert.doesNotMatch(html, /AI serves/);
+  assert.match(html, /<meta name="description" content="The seven values/);
+  assert.match(html, /Seven values decide/);
 });
