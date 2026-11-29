@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="fi-fore: Your money plan for tomorrow, checked against today.">
+  <rect width="1200" height="630" fill="#1976d2"/>
+  <g transform="translate(90 120) scale(3.75)">
+    <rect width="64" height="64" rx="14" fill="#ffffff"/>
+    <g fill="none" stroke="#1976d2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 45 L19 34 L26 39"/>
+      <path d="M35.7 30.3 L40.1 26.3"/>
+      <path d="M49.8 17.6 L54.5 13.4"/>
+    </g>
+  </g>
+  <text x="380" y="240" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="150" font-weight="600" letter-spacing="-3">fi-fore</text>
+  <g fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="68" font-weight="500">
+    <text x="90" y="450">Your money plan for tomorrow,</text>
+    <text x="90" y="535">checked against today.</text>
+  </g>
+</svg>

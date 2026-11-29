@@ -5,7 +5,7 @@ const path = require("node:path");
 
 const root = path.join(__dirname, "..");
 const SITE = "https://fi-fore.com";
-const IMAGE = `${SITE}/brand/mark-512.png`;
+const IMAGE = `${SITE}/brand/social-card.png`;
 const pages = fs.readdirSync(root).filter((f) => f.endsWith(".html") && f !== "404.html");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const head = (f) => read(f).split("</head>")[0];
@@ -30,7 +30,12 @@ for (const page of pages) {
     assert.strictEqual(meta(h, "property", "og:url"), urlFor(page));
     assert.strictEqual(meta(h, "property", "og:image"), IMAGE);
     assert.strictEqual(meta(h, "property", "og:type"), "website");
-    assert.strictEqual(meta(h, "name", "twitter:card"), "summary");
+    assert.strictEqual(meta(h, "name", "twitter:card"), "summary_large_image");
+    assert.strictEqual(meta(h, "name", "twitter:image"), IMAGE);
+    assert.strictEqual(meta(h, "property", "og:image:width"), "1200");
+    assert.strictEqual(meta(h, "property", "og:image:height"), "630");
+    assert.ok(meta(h, "property", "og:image:alt"), "og:image:alt present");
+    assert.ok(meta(h, "name", "twitter:image:alt"), "twitter:image:alt present");
   });
 }
 
@@ -41,8 +46,17 @@ test("descriptions and canonicals are unique", () => {
   assert.strictEqual(new Set(urls).size, pages.length);
 });
 
-test("social image is a file in the repo", () => {
-  assert.ok(fs.existsSync(path.join(root, "brand/mark-512.png")));
+test("social card is a 1200x630 PNG in the repo", () => {
+  const buf = fs.readFileSync(path.join(root, "brand/social-card.png"));
+  assert.strictEqual(buf.subarray(1, 4).toString(), "PNG");
+  assert.strictEqual(buf.readUInt32BE(16), 1200);
+  assert.strictEqual(buf.readUInt32BE(20), 630);
+  assert.ok(buf.length < 300 * 1024, "under 300 KB");
+});
+
+test("social card source is checked in", () => {
+  assert.ok(fs.existsSync(path.join(root, "brand/social-card.svg")));
+  assert.ok(fs.existsSync(path.join(root, "scripts/build-social-card.js")));
 });
 
 test("sitemap.xml lists every page except 404", () => {
