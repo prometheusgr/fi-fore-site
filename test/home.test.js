@@ -11,13 +11,23 @@ const hero = (body.match(/<section class="hero"[\s\S]*?<\/section>/) || [""])[0]
 // fi-fore src/utils/voiceGuard.ts VOICE_BANNED_PHRASES, plus the site's own prescriptive words.
 const BANNED = /(?<![\w.-])(should(n['’]t)?|try|consider(ing)?|cut(ting)?|reduce|save on|percentiles?|overspen(t|d|ding)|wasted?|splurg(e|ed|ing)|blew|guilt(y)?|irresponsible|bad|must|best|worst|avoid|beats)(?![\w-])/i;
 
-test("hero names the weekly plan check, the ratio on the future, and free on your machine", () => {
+test("hero names the daily job: planned or not, the split ahead, and free on your machine", () => {
   const text = textOf(hero);
-  assert.match(text, /checked every week/i);
+  assert.match(text, /Each day fi-fore shows which charges you planned and which you didn't/);
   assert.match(text, /50\/30\/20/);
-  assert.match(text, /on the future|months ahead/i);
+  assert.match(text, /months ahead/i);
+  assert.doesNotMatch(text, /checked every week|on the future too/i);
   assert.match(text, /your (own )?(machine|computer)/i);
   assert.match(text, /\bfree\b/i);
+});
+
+test("section heads name the household's jobs, and the description leads with the first", () => {
+  const heads = [...body.matchAll(/<h2 class="section-title">([\s\S]*?)<\/h2>/g)].map((m) => textOf(m[1]).trim());
+  assert.ok(heads.includes("Catch the unplanned charge while there's time to fix it"), heads.join(" | "));
+  assert.ok(heads.includes("Know if the vacation fits before you book it"), heads.join(" | "));
+  const desc = (html.match(/<meta name="description" content="([^"]+)"/) || [])[1];
+  assert.match(desc, /^Catch the unplanned charge/);
+  assert.doesNotMatch(html, /checked every week|on the future too/i);
 });
 
 test("hero has one primary CTA to download and a secondary to the weekly check-in", () => {
