@@ -5,7 +5,7 @@ const path = require("node:path");
 
 const root = path.join(__dirname, "..");
 const SITE = "https://fi-fore.com";
-const IMAGE = `${SITE}/fi-fore_icon_1024x1024.png`;
+const IMAGE = `${SITE}/brand/mark-512.png`;
 const pages = fs.readdirSync(root).filter((f) => f.endsWith(".html") && f !== "404.html");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const head = (f) => read(f).split("</head>")[0];
@@ -42,7 +42,7 @@ test("descriptions and canonicals are unique", () => {
 });
 
 test("social image is a file in the repo", () => {
-  assert.ok(fs.existsSync(path.join(root, "fi-fore_icon_1024x1024.png")));
+  assert.ok(fs.existsSync(path.join(root, "brand/mark-512.png")));
 });
 
 test("sitemap.xml lists every page except 404", () => {

@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- layout:head -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="icon" type="image/svg+xml" href="/brand/mark.svg" />
+  <link rel="apple-touch-icon" href="/brand/mark-512.png" />
+  <!-- /layout:head -->
   <title>Download - fi-fore</title>
   <meta name="description" content="Download fi-fore for Windows, macOS or Linux. Free, runs on your machine, and your data stays in a database file you own." />
   <link rel="canonical" href="https://fi-fore.com/download.html" />
@@ -11,65 +17,82 @@
   <meta property="og:title" content="Download - fi-fore" />
   <meta property="og:description" content="Download fi-fore for Windows, macOS or Linux. Free, runs on your machine, and your data stays in a database file you own." />
   <meta property="og:url" content="https://fi-fore.com/download.html" />
-  <meta property="og:image" content="https://fi-fore.com/fi-fore_icon_1024x1024.png" />
+  <meta property="og:image" content="https://fi-fore.com/brand/mark-512.png" />
   <meta name="twitter:card" content="summary" />
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; }
+    body { margin: 0; font-family: system-ui, sans-serif; color: var(--text); }
     main { max-width: 700px; margin: 3rem auto 0; padding: 0 1rem; }
     h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
-    .version { color: #666; margin-bottom: 2rem; font-size: 0.95rem; }
+    .version { color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem; }
     .buttons { display: flex; flex-direction: column; gap: 0.75rem; }
     .dl-btn {
       display: flex; align-items: center; gap: 0.75rem;
-      padding: 0.85rem 1.25rem; border: 1px solid #ddd; border-radius: 8px;
-      text-decoration: none; color: #1a1a1a; background: #f9f9f9;
+      padding: 0.85rem 1.25rem; border: 1px solid var(--border); border-radius: 8px;
+      text-decoration: none; color: var(--text); background: var(--page-bg);
       font-size: 0.95rem; transition: all 0.15s;
     }
-    .dl-btn:hover { background: #eef; border-color: #99a; }
+    .dl-btn:hover { background: var(--accent-tint); border-color: var(--border-strong); }
     .dl-btn.recommended {
-      background: linear-gradient(135deg, #e3f2fd 0%, #e8f5e9 100%);
-      border: 2px solid #1e88e5;
-      box-shadow: 0 2px 8px rgba(30, 136, 229, 0.2);
+      background: var(--accent-tint);
+      border: 2px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(31, 41, 51, 0.2);
     }
     .dl-btn.recommended .label::after {
       content: " (Recommended)";
-      color: #1e88e5;
+      color: var(--accent-hover);
       font-weight: 700;
       font-size: 0.85rem;
     }
     .dl-btn .icon { font-size: 1.5rem; }
     .dl-btn .label { font-weight: 600; }
-    .dl-btn .size { color: #888; font-size: 0.85rem; margin-left: auto; }
-    .error { color: #c00; }
-    .beta-note { margin: 1.75rem 0 0.75rem; font-size: 0.9rem; color: #555; }
-    .beta-note strong { color: #b45309; }
-    .unsigned-note { margin: 1.5rem 0 0; padding: 0.75rem 1rem; background: #fef3c7; border-radius: 6px; font-size: 0.9rem; color: #444; }
+    .dl-btn .size { color: var(--text-muted); font-size: 0.85rem; margin-left: auto; }
+    .error { color: var(--danger); }
+    .beta-note { margin: 1.75rem 0 0.75rem; font-size: 0.9rem; color: var(--text-muted); }
+    .beta-note strong { color: var(--attention); }
+    .unsigned-note { margin: 1.5rem 0 0; padding: 0.75rem 1rem; background: var(--attention-tint); border-radius: 6px; font-size: 0.9rem; color: var(--text-muted); }
     .verify { margin-top: 2rem; }
     .verify h2 { font-size: 1.2rem; }
-    .verify pre { background: #f4f4f4; padding: 0.6rem 0.8rem; border-radius: 6px; overflow-x: auto; }
-    .hash { display: block; font-family: ui-monospace, monospace; font-size: 0.75rem; color: #555; word-break: break-all; }
+    .verify pre { background: var(--surface-sunken); padding: 0.6rem 0.8rem; border-radius: 6px; overflow-x: auto; }
+    .hash { display: block; font-family: ui-monospace, monospace; font-size: 0.75rem; color: var(--text-muted); word-break: break-all; }
     .notes-block { margin-top: 2rem; }
     .notes-block h2 { font-size: 1.2rem; }
-    .notes-meta { color: #666; font-size: 0.9rem; margin: 0 0 0.5rem; }
+    .notes-meta { color: var(--text-muted); font-size: 0.9rem; margin: 0 0 0.5rem; }
     .notes h4 { margin: 0.75rem 0 0.25rem; font-size: 1rem; }
     .notes ul { margin: 0.25rem 0 0.75rem; padding-left: 1.25rem; }
-    .notes-section.breaking { border: 2px solid #b45309; background: #fef3c7; border-radius: 8px; padding: 0.5rem 1rem; margin: 0.75rem 0; }
-    .notes-section.breaking h4 { color: #92400e; margin-top: 0.25rem; }
-    #full-changelog details { border-top: 1px solid #ddd; padding: 0.5rem 0; }
+    .notes-section.breaking { border: 2px solid var(--attention); background: var(--attention-tint); border-radius: 8px; padding: 0.5rem 1rem; margin: 0.75rem 0; }
+    .notes-section.breaking h4 { color: var(--attention); margin-top: 0.25rem; }
+    #full-changelog details { border-top: 1px solid var(--border); padding: 0.5rem 0; }
     #full-changelog summary { cursor: pointer; font-weight: 600; }
-    .badge-beta { background: #fef3c7; color: #b45309; font-size: 0.7rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 4px; margin-left: 0.4rem; }
+    .badge-beta { background: var(--attention-tint); color: var(--attention); font-size: 0.7rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 4px; margin-left: 0.4rem; }
 /* layout:css */
-      .site-header { background: #fff; border-bottom: 1px solid #ddd; font-family: system-ui, sans-serif; }
+      :root {
+      --surface: #ffffff;
+      --page-bg: #f6f7f9;
+      --surface-sunken: #eceff3;
+      --border: #dde1e7;
+      --border-strong: #8a939f;
+      --text: #1f2933;
+      --text-muted: #5b6573;
+      --text-on-color: #ffffff;
+      --accent: #1976d2;
+      --accent-hover: #1565c0;
+      --accent-tint: #e8f1fc;
+      --attention: #8a5a00;
+      --attention-tint: #fff6e0;
+      --danger: #c62828;
+    }
+    .site-header { background: var(--surface); border-bottom: 1px solid var(--border); font-family: system-ui, sans-serif; }
     .site-nav { max-width: 1200px; margin: 0 auto; padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; }
-    .site-brand { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.3rem; font-weight: 700; color: #1a1a1a; text-decoration: none; }
+    .site-brand { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
+    .site-brand img { border-radius: 6px; }
     .site-links { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 0; padding: 0; }
-    .site-links a { color: #444; text-decoration: none; font-weight: 500; }
-    .site-links a:hover { color: #1565c0; text-decoration: underline; }
-    .site-links a.site-download { background: #1565c0; color: #fff; padding: 0.45rem 1rem; border-radius: 6px; font-weight: 600; }
-    .site-links a.site-download:hover { background: #0d47a1; color: #fff; text-decoration: none; }
-    .site-footer { background: #1a1a1a; color: #ccc; text-align: center; padding: 2rem 1rem; margin-top: 3rem; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .site-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+    .site-links a:hover { color: var(--accent-hover); text-decoration: underline; }
+    .site-links a.site-download { background: var(--accent); color: var(--text-on-color); padding: 0.45rem 1rem; border-radius: 6px; font-weight: 600; }
+    .site-links a.site-download:hover { background: var(--accent-hover); color: var(--text-on-color); text-decoration: none; }
+    .site-footer { background: var(--text); color: var(--border); text-align: center; padding: 2rem 1rem; margin-top: 3rem; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
     .site-footer p { margin: 0 0 0.5rem; }
-    .site-footer a { color: #fff; }
+    .site-footer a { color: var(--text-on-color); }
   /* /layout:css */
 </style>
 </head>
@@ -77,7 +100,7 @@
 <!-- layout:header -->
     <header class="site-header">
     <nav class="site-nav" aria-label="Main">
-      <a class="site-brand" href="/"><img src="/fi-fore_icon_1024x1024.png" alt="" width="28" height="28" />fi-fore</a>
+      <a class="site-brand" href="/"><img src="/brand/mark.svg" alt="" width="28" height="28" />fi-fore</a>
       <ul class="site-links">
         <li><a href="/index.html#privacy">Privacy</a></li>
         <li><a href="/compare.html">Compare</a></li>
