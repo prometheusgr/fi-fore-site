@@ -59,6 +59,16 @@ test("social card source is checked in", () => {
   assert.ok(fs.existsSync(path.join(root, "scripts/build-social-card.js")));
 });
 
+test("social card draws the current mark: deep tile, white line, light-blue dashes", () => {
+  const svg = read("brand/social-card.svg");
+  const mark = read("brand/mark.svg");
+  for (const colour of ["#163e6e", "#9cc3ef"]) {
+    assert.ok(mark.includes(colour) && svg.includes(colour), colour);
+  }
+  assert.doesNotMatch(svg, /<rect width="64" height="64" rx="14" fill="#ffffff"/, "no white tile");
+  assert.doesNotMatch(svg, /stroke="#1976d2"/, "no accent-coloured line");
+});
+
 test("sitemap.xml lists every page except 404", () => {
   const xml = read("sitemap.xml");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
