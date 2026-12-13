@@ -36,7 +36,40 @@ const FOOTER = `<footer class="site-footer">
     </p>
   </footer>`;
 
-const CSS = `:root {
+const CSS = `@font-face {
+      font-family: 'Atkinson Hyperlegible Next';
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+      src: url('/fonts/atkinson-hyperlegible-next/AtkinsonHyperlegibleNext-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Atkinson Hyperlegible Next';
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+      src: url('/fonts/atkinson-hyperlegible-next/AtkinsonHyperlegibleNext-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Atkinson Hyperlegible Next';
+      font-style: italic;
+      font-weight: 200 800;
+      font-display: swap;
+      src: url('/fonts/atkinson-hyperlegible-next/AtkinsonHyperlegibleNext-Italic-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Atkinson Hyperlegible Next';
+      font-style: italic;
+      font-weight: 200 800;
+      font-display: swap;
+      src: url('/fonts/atkinson-hyperlegible-next/AtkinsonHyperlegibleNext-Italic-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    :root {
+      --font-sans: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       --surface: #ffffff;
       --page-bg: #f6f7f9;
       --surface-sunken: #eceff3;
@@ -56,7 +89,8 @@ const CSS = `:root {
       --attention-tint: #fff6e0;
       --danger: #c62828;
     }
-    .site-header { background: var(--brand); color: var(--text-on-color); font-family: system-ui, sans-serif; }
+    body { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+    .site-header { background: var(--brand); color: var(--text-on-color); }
     .site-nav { max-width: 1200px; margin: 0 auto; padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
     .site-brand { display: inline-flex; align-items: center; gap: 0.75rem; flex: none; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text-on-color); text-decoration: none; }
     .site-brand:focus-visible { outline: 2px solid var(--text-on-color); outline-offset: 4px; border-radius: 4px; }
@@ -72,7 +106,7 @@ const CSS = `:root {
     .site-links a:focus-visible { outline: 2px solid var(--text-on-color); outline-offset: 2px; }
     .site-links a.site-download { background: var(--surface); color: var(--brand); padding: 0.45rem 1rem; border-radius: 6px; font-weight: 600; }
     .site-links a.site-download:hover { background: var(--accent-tint); color: var(--brand); text-decoration: none; }
-    .site-footer { background: var(--text); color: var(--border); text-align: center; padding: 2rem 1rem; margin-top: 3rem; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
+    .site-footer { background: var(--text); color: var(--border); text-align: center; padding: 2rem 1rem; margin-top: 3rem; font-size: 0.9rem; line-height: 1.6; }
     .site-footer p { margin: 0 0 0.5rem; }
     .site-footer a { color: var(--text-on-color); }`;
 
