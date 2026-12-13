@@ -79,3 +79,20 @@ test("name rules give the method name, casing, slug and definition", () => {
   assert.match(html, /Once a week, check what happened against the plan\./);
   assert.doesNotMatch(html.replace(/<li><strong>Method:<\/strong>.*/, ""), /forward check|Forward Check/);
 });
+
+test("wordmark SVGs are the outlined paths from the app: no text, 114 by 48", () => {
+  for (const f of ["brand/wordmark.svg", "brand/wordmark-dark.svg"]) {
+    const svg = read(f);
+    assert.doesNotMatch(svg, /<text|font-family/, `${f} has no live text`);
+    assert.match(svg, /viewBox="0 0 114 48"/, f);
+  }
+  assert.doesNotMatch(read("brand.html"), /system font/);
+});
+
+test("wordmark PNGs are 4x the 114 by 48 SVG, 456 by 192", () => {
+  for (const f of ["brand/wordmark.png", "brand/wordmark-dark.png"]) {
+    const png = fs.readFileSync(path.join(root, f));
+    assert.strictEqual(png.readUInt32BE(16), 456, f);
+    assert.strictEqual(png.readUInt32BE(20), 192, f);
+  }
+});
