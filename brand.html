@@ -60,19 +60,30 @@
       --accent: #1976d2;
       --accent-hover: #1565c0;
       --accent-tint: #e8f1fc;
+      --accent-border: #9cc3ef;
+      --brand: #1d4e89;
+      --brand-deep: #163e6e;
+      --text-on-brand-muted: #dce7f5;
       --attention: #8a5a00;
       --attention-tint: #fff6e0;
       --danger: #c62828;
     }
-    .site-header { background: var(--surface); border-bottom: 1px solid var(--border); font-family: system-ui, sans-serif; }
-    .site-nav { max-width: 1200px; margin: 0 auto; padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; }
-    .site-brand { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
-    .site-brand img { border-radius: 6px; }
-    .site-links { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 0; padding: 0; }
-    .site-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
-    .site-links a:hover { color: var(--accent-hover); text-decoration: underline; }
-    .site-links a.site-download { background: var(--accent); color: var(--text-on-color); padding: 0.45rem 1rem; border-radius: 6px; font-weight: 600; }
-    .site-links a.site-download:hover { background: var(--accent-hover); color: var(--text-on-color); text-decoration: none; }
+    .site-header { background: var(--brand); color: var(--text-on-color); font-family: system-ui, sans-serif; }
+    .site-nav { max-width: 1200px; margin: 0 auto; padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+    .site-brand { display: inline-flex; align-items: center; gap: 0.75rem; flex: none; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text-on-color); text-decoration: none; }
+    .site-brand:focus-visible { outline: 2px solid var(--text-on-color); outline-offset: 4px; border-radius: 4px; }
+    .site-brand img { border-radius: 8px; }
+    .site-divider { flex: none; width: 1px; height: 28px; background: color-mix(in srgb, var(--text-on-color) 30%, transparent); }
+    .site-tagline { margin: 0; min-width: 0; color: var(--text-on-brand-muted); font-size: 0.95rem; }
+    @media (max-width: 639.98px) {
+      .site-tagline, .site-divider { display: none; }
+    }
+    .site-links { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 0 0 0 auto; padding: 0; }
+    .site-links a { color: var(--text-on-brand-muted); text-decoration: none; font-weight: 500; }
+    .site-links a:hover { color: var(--text-on-color); text-decoration: underline; }
+    .site-links a:focus-visible { outline: 2px solid var(--text-on-color); outline-offset: 2px; }
+    .site-links a.site-download { background: var(--surface); color: var(--brand); padding: 0.45rem 1rem; border-radius: 6px; font-weight: 600; }
+    .site-links a.site-download:hover { background: var(--accent-tint); color: var(--brand); text-decoration: none; }
     .site-footer { background: var(--text); color: var(--border); text-align: center; padding: 2rem 1rem; margin-top: 3rem; font-family: system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }
     .site-footer p { margin: 0 0 0.5rem; }
     .site-footer a { color: var(--text-on-color); }
@@ -83,7 +94,9 @@
 <!-- layout:header -->
     <header class="site-header">
     <nav class="site-nav" aria-label="Main">
-      <a class="site-brand" href="/"><img src="/brand/mark.svg" alt="" width="28" height="28" />fi-fore</a>
+      <a class="site-brand" href="/"><img src="/brand/mark.svg" alt="" width="36" height="36" /><span class="site-wordmark">fi-fore</span></a>
+      <span class="site-divider" aria-hidden="true"></span>
+      <p class="site-tagline">Your money plan for tomorrow, checked against today.</p>
       <ul class="site-links">
         <li><a href="/index.html#privacy">Privacy</a></li>
         <li><a href="/compare.html">Compare</a></li>
@@ -98,7 +111,7 @@
   <p>Writing about fi-fore? Use these files and rules, so the name and the mark come out right. Everything here is free to download from this page.</p>
 
   <h2 id="mark">Mark</h2>
-  <p>A solid line (what happened) turning into a dashed one (the plan), in white on an accent tile. It reads on light and dark backgrounds, so there is one file for both.</p>
+  <p>A solid line (what happened) turning into a dashed one (the plan), in white and light blue on a deep brand-blue tile. It reads on light and dark backgrounds, so there is one file for both.</p>
   <div class="tiles">
     <div class="tile">
       <div class="stage light"><img src="/brand/mark.svg" alt="fi-fore mark on a light background" width="96" height="96" /></div>
@@ -145,9 +158,13 @@
       <li class="swatch"><span class="chip" style="background: var(--text)"></span><div><code>--text</code> <code>#1f2933</code><br /><span class="note">Body text; wordmark text on light</span></div></li>
       <li class="swatch"><span class="chip" style="background: var(--text-muted)"></span><div><code>--text-muted</code> <code>#5b6573</code><br /><span class="note">Secondary text</span></div></li>
       <li class="swatch"><span class="chip" style="background: var(--text-on-color)"></span><div><code>--text-on-color</code> <code>#ffffff</code><br /><span class="note">Text and mark strokes on a color</span></div></li>
-      <li class="swatch"><span class="chip" style="background: var(--accent)"></span><div><code>--accent</code> <code>#1976d2</code><br /><span class="note">The mark tile; primary actions</span></div></li>
+      <li class="swatch"><span class="chip" style="background: var(--accent)"></span><div><code>--accent</code> <code>#1976d2</code><br /><span class="note">Primary actions</span></div></li>
       <li class="swatch"><span class="chip" style="background: var(--accent-hover)"></span><div><code>--accent-hover</code> <code>#1565c0</code><br /><span class="note">Links; hover state</span></div></li>
       <li class="swatch"><span class="chip" style="background: var(--accent-tint)"></span><div><code>--accent-tint</code> <code>#e8f1fc</code><br /><span class="note">Selected and highlighted rows</span></div></li>
+      <li class="swatch"><span class="chip" style="background: var(--accent-border)"></span><div><code>--accent-border</code> <code>#9cc3ef</code><br /><span class="note">The dashed plan in the mark</span></div></li>
+      <li class="swatch"><span class="chip" style="background: var(--brand)"></span><div><code>--brand</code> <code>#1d4e89</code><br /><span class="note">Header bar</span></div></li>
+      <li class="swatch"><span class="chip" style="background: var(--brand-deep)"></span><div><code>--brand-deep</code> <code>#163e6e</code><br /><span class="note">The mark tile</span></div></li>
+      <li class="swatch"><span class="chip" style="background: var(--text-on-brand-muted)"></span><div><code>--text-on-brand-muted</code> <code>#dce7f5</code><br /><span class="note">Tagline on the header bar</span></div></li>
       <li class="swatch"><span class="chip" style="background: var(--attention)"></span><div><code>--attention</code> <code>#8a5a00</code><br /><span class="note">Needs a look</span></div></li>
       <li class="swatch"><span class="chip" style="background: var(--attention-tint)"></span><div><code>--attention-tint</code> <code>#fff6e0</code><br /><span class="note">Attention background</span></div></li>
       <li class="swatch"><span class="chip" style="background: var(--danger)"></span><div><code>--danger</code> <code>#c62828</code><br /><span class="note">Over plan, error, destructive; never ordinary spending</span></div></li>

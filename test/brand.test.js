@@ -20,6 +20,10 @@ const PALETTE = {
   "--accent": "#1976d2",
   "--accent-hover": "#1565c0",
   "--accent-tint": "#e8f1fc",
+  "--accent-border": "#9cc3ef",
+  "--brand": "#1d4e89",
+  "--brand-deep": "#163e6e",
+  "--text-on-brand-muted": "#dce7f5",
   "--attention": "#8a5a00",
   "--attention-tint": "#fff6e0",
   "--danger": "#c62828",
@@ -60,6 +64,7 @@ test("text and surface pairs meet WCAG AA (4.5:1)", () => {
     ["--text-on-color", "--accent"], ["--text-on-color", "--accent-hover"], ["--accent-hover", "--accent-tint"],
     ["--border", "--text"], ["--attention", "--surface"], ["--attention", "--attention-tint"],
     ["--text-muted", "--attention-tint"], ["--danger", "--surface"],
+    ["--text-on-color", "--brand"], ["--text-on-brand-muted", "--brand"], ["--brand", "--surface"],
   ];
   for (const [fg, bg] of pairs) assert.ok(contrast(PALETTE[fg], PALETTE[bg]) >= 4.5, `${fg} on ${bg}: ${contrast(PALETTE[fg], PALETTE[bg]).toFixed(2)}`);
 });
@@ -83,11 +88,16 @@ test("brand assets are in the repo and the old icon is gone", () => {
 
 test("header brand is the mark beside the wordmark text", () => {
   for (const page of pages()) {
-    assert.match(read(page), /<a class="site-brand" href="\/"><img src="\/brand\/mark\.svg" alt="" width="28" height="28" \/>fi-fore<\/a>/, page);
+    assert.match(read(page), /<a class="site-brand" href="\/"><img src="\/brand\/mark\.svg" alt="" width="36" height="36" \/><span class="site-wordmark">fi-fore<\/span><\/a>/, page);
   }
 });
 
-test("the mark file is the accent tile with white strokes", () => {
+test("the mark file is the brand-deep tile with a white line and a light blue dashed plan", () => {
   const svg = read("brand/mark.svg");
-  assert.ok(svg.includes(PALETTE["--accent"]) && svg.includes(PALETTE["--text-on-color"]));
+  for (const token of ["--brand-deep", "--text-on-color", "--accent-border"]) assert.ok(svg.includes(PALETTE[token]), token);
+  assert.ok(!svg.includes(PALETTE["--accent"]), "the old accent tile is gone");
+});
+
+test("the 16px mark and the app icon use the new mark colors", () => {
+  for (const f of ["brand/mark-16.svg", "brand/app-icon.svg"]) assert.ok(read(f).includes(PALETTE["--brand-deep"]), f);
 });

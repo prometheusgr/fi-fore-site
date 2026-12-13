@@ -66,3 +66,28 @@ test("404 page says what happened and links home and to Download", () => {
   assert.match(main, /href="\/download\.html"/);
   assert.doesNotMatch(html, /<script\b/i);
 });
+
+const cssBlock = BLOCKS.find(([name]) => name === "css")[3];
+const rule = (selector) => {
+  const m = cssBlock.match(new RegExp(`${selector.replace(/[.]/g, "\\.")} \\{([^}]*)\\}`));
+  return m ? m[1] : "";
+};
+
+test("header is a brand-blue bar carrying the mark, wordmark and tagline", () => {
+  const header = block(read("index.html"), "<!-- layout:header -->", "<!-- /layout:header -->");
+  assert.match(rule(".site-header"), /background: var\(--brand\)/);
+  assert.match(header, /<img src="\/brand\/mark\.svg"/);
+  assert.match(header, /<span class="site-wordmark">fi-fore<\/span>/);
+  assert.match(header, /<p class="site-tagline">Your money plan for tomorrow, checked against today\.<\/p>/);
+  assert.match(rule(".site-tagline"), /color: var\(--text-on-brand-muted\)/);
+  assert.match(rule(".site-brand"), /color: var\(--text-on-color\)/);
+});
+
+test("tagline and divider hide below 640px, as in the app", () => {
+  assert.match(cssBlock, /@media \(max-width: 639\.98px\) \{\s*\.site-tagline,\s*\.site-divider \{ display: none; \}/);
+});
+
+test("header colors come from palette tokens, not hex", () => {
+  const headerCss = cssBlock.split("\n").filter((l) => /\.site-(header|nav|brand|wordmark|divider|tagline|links)/.test(l)).join("\n");
+  assert.doesNotMatch(headerCss, /#[0-9a-f]{3,8}\b/i);
+});
