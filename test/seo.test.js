@@ -85,3 +85,12 @@ test("robots.txt allows crawling and points at the sitemap", () => {
 test("404 stays out of search results", () => {
   assert.match(head("404.html"), /name="robots" content="noindex"/);
 });
+
+test("social card text is outlined, so the PNG does not depend on the build machine's fonts (#71)", () => {
+  const svg = read("brand/social-card.svg");
+  assert.doesNotMatch(svg, /<text[\s>]/, "no live text");
+  assert.doesNotMatch(svg, /font-family/, "no font stack");
+  assert.match(svg, /<title>fi-fore: Your money plan for tomorrow, checked against today\.<\/title>|aria-label="fi-fore: Your money plan/, "still named for screen readers");
+  const outlines = [...svg.matchAll(/<path [^>]*fill="#ffffff"[^>]*d="M[^"]{200,}"/g)];
+  assert.ok(outlines.length >= 3, "wordmark and both tagline lines are paths");
+});
