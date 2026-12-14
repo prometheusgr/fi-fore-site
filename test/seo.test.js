@@ -69,6 +69,12 @@ test("social card draws the current mark: deep tile, white line, light-blue dash
   assert.doesNotMatch(svg, /stroke="#1976d2"/, "no accent-coloured line");
 });
 
+test("social card background is the brand blue, not the accent blue (#74)", () => {
+  const svg = read("brand/social-card.svg");
+  assert.match(svg, /<rect width="1200" height="630" fill="#1d4e89"\/>/);
+  assert.doesNotMatch(svg, /#1976d2/i, "no accent blue");
+});
+
 test("sitemap.xml lists every page except 404", () => {
   const xml = read("sitemap.xml");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
