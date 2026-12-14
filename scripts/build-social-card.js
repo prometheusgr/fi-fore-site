@@ -39,7 +39,7 @@ function outline(font, { text, size, weight, spacing, x, baseline }) {
 
 function buildSvg(font) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="${ALT}">
-  <rect width="1200" height="630" fill="#1976d2"/>
+  <rect width="1200" height="630" fill="#1d4e89"/>
   <g transform="translate(90 120) scale(3.75)">
     <rect width="64" height="64" rx="14" fill="#163e6e"/>
     <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
