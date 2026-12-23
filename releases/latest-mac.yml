@@ -1,76 +1,65 @@
-version: 0.15.1
+version: 0.16.0
 files:
-  - url: https://github.com/prometheusgr/fi-fore-site/releases/download/v0.15.1/fi-fore-0.15.1.dmg
-    sha512: KynP32lkn5paRH6F8DDsT5nmAwX0EcEJfkJA8b1KmGb3deUTEXJUvFDQiMUYwYoO4+p5Kt3uhy7OCbdCNTj46w==
-    size: 134245227
-path: https://github.com/prometheusgr/fi-fore-site/releases/download/v0.15.1/fi-fore-0.15.1.dmg
-sha512: KynP32lkn5paRH6F8DDsT5nmAwX0EcEJfkJA8b1KmGb3deUTEXJUvFDQiMUYwYoO4+p5Kt3uhy7OCbdCNTj46w==
+  - url: https://github.com/prometheusgr/fi-fore-site/releases/download/v0.16.0/fi-fore-0.16.0.dmg
+    sha512: qAjGo3/+Tathbd36W5bpWrHGn9ku90R7XrwkNMdqKGsweFjetXtyEZeUO3+ixnv94sgHcwfYaON8Z7MZsR/zGg==
+    size: 134334463
+path: https://github.com/prometheusgr/fi-fore-site/releases/download/v0.16.0/fi-fore-0.16.0.dmg
+sha512: qAjGo3/+Tathbd36W5bpWrHGn9ku90R7XrwkNMdqKGsweFjetXtyEZeUO3+ixnv94sgHcwfYaON8Z7MZsR/zGg==
 releaseNotes: |
-  A new look and pages that open on what needs you: a blue app bar and an easier-to-read font, Days in tabs, Home that answers first, Transactions and Plan items on one compact row, Month rebuilt as trends, What-if over the long run, and Import in four short steps you can undo.
+  Check-in, Trends and Outlook replace Days, Month and Year, with a month in review you can check in and keep a note on, a page for each account, track a home or a car you own, and Outlook that grows each account at its own rate.
 
-  ### ⚠️ Breaking: you can't go back to 0.14.0 after this update
+  ### ⚠️ Breaking: you can't go back to 0.15.1 after this update
 
-  - **Once 0.15.1 opens your data, fi-fore 0.14.0 and earlier won't start with it,** and a backup made with 0.15.1 restores only in 0.15.1 or later. If you might want to go back, make a backup under Setup > App > Backup & Restore before you update.
+  - **Once 0.16.0 opens your data, fi-fore 0.15.1 and earlier won't start with it,** and a backup made with 0.16.0 restores only in 0.16.0 or later. If you might want to go back, make a backup under Setup > App > Backup & Restore before you update.
 
   ### New
 
-  - **Import a file in four short steps:** File, Accounts, Columns, Rows. Drop a file and fi-fore skips every step it can answer: a file that fits an account's saved layout goes straight to its rows. Rows shows each one as it will land, with chips for New, Needs a category, Already here and Can't read.
-  - **Undo a file import.** The import result says how many rows were added and offers Undo. Undo removes only the rows still as imported, and keeps any you have since edited, categorized, reviewed, labeled or matched.
-  - **Month shows your trends** over 6, 12 or 24 months: the 50/30/20 ratio by month with money in, spent, saved and cash, months side by side with Update plan and Add to plan where a month drifted from the plan. The overview chart comes first.
-  - **What-if shows the long view first:** one sentence on what a change does, net worth by year to ten years out for the plan and each what-if, and the Needs, Wants and Savings split beside it. Compare up to three what-ifs, or see them together.
-  - **What-if starters** for a child, a car, a home, a job loss and stopping work lay out the plan lines the event touches. You fill in the amounts.
-  - **Savings goals.** Name a goal with an amount and a month, and fi-fore adds one monthly Savings plan item that reaches it, then shows saved so far, what's left and when you'll get there. Open it from the Plan items menu.
-  - **A plan item has a Name** as well as its Transaction matching text, so it can read "Household supplies" in your lists while matching "AMZN MKTP US" at the bank. Existing items keep their text as matching text until you add a name. Plan import and the Excel download carry both, and a template with only a Name column fills both.
-  - **Find match is back** in each plan item's ⋯ menu, for the month you are looking at.
-  - **Investment accounts show what they're worth.** A linked brokerage account takes its value from the bank, so market changes move net worth, and Accounts lists each position under the account.
-  - **SimpleFIN can sync every 8 hours** instead of once a day, and Sync now is always yours to press. fi-fore shows how many requests it has sent SimpleFIN in the last 24 hours and holds a sync before SimpleFIN would disable your connection. SimpleFIN's own warnings now reach you.
-  - **Each sidebar account shows how it updates** (sync, file or bank website) and opens a card with its last import, newest transaction and the one action that updates it. A sync box at the end of the sidebar says how fresh each bank is and carries Sync now.
-  - **When a bank won't link,** Connect bank names it, says what happened in plain words, and offers to fix it at SimpleFIN or bring it in by CSV instead.
-  - **Home says how many months of Needs your cash covers,** and how long since your last check-in.
-  - **Days lists recurring charges no plan item covers** and what they cost a month, by category, each linked to its transactions.
-  - **A category budget that runs over its amount,** or ends the month under it, joins Needs Review's Off its plan amount group, with Accept and Undo.
-  - **The category picker filters as you type,** shows the category tree, and Enter saves.
-  - **Every Setup page and first-run screen opens with one line** saying what it does for you.
+  - **A month in review.** When a month ends and nothing is left to review, Check-in says it is all checked in. Open its review for a headline, Money in, Spent, Saved and Unplanned vs plan, the ratio against your plan and the month before, what went over plan, under plan or missed, and what it did to your plan for the year. A month with new charges goes back to review, and when you check it in again the review says what changed. Each review ends with a note of your own. Trends marks checked-in months with a tick, and Outlook counts them.
+  - **Track a home or a car you own.** On Accounts, Add something you own gives a home, a car or another thing a value and an optional loan. It counts in net worth and shows its equity against the loan. Things that share a loan read their equity together.
+  - **A page for each account,** opened from its name. It shows what the account holds or owes, its statements with Add a statement, and its latest transactions. A loan's page tells you what you owe now, after each payment, and when it pays off. A card's page replaces Credit View and says when the next payment comes.
+  - **Outlook grows each account at its own rate.** Set Grows on an account page, or leave it on the default. Homes gain and cars lose value at a rate you can set. Outlook's net worth chart stacks your money by account, and a click or tap on a year lists each account's balance and growth.
+  - **Income Growth Rate** in projection settings. Outlook grows income each year by it, starting at the inflation rate. Set 0% for flat income.
+  - **Update plan shows the months behind the number:** a bar per month, this month so far, and your plan line. Pick the average, the highest month or another amount, and the month it starts from. Save offers Undo.
+  - **Skip, Change from and End after** in each plan item's ⋯ menu, for the month you are looking at, each with Undo.
+  - **Replace or Keep both** when you match a charge to a plan item that already has one: replace the old charge, or keep both as a split payment.
+  - **Import anyway** on an Already here row in the import preview, to store it as a new charge.
+  - **Import suggests accounts** when a file names its own accounts, with a tag saying why: Same name, Your one credit card, or No match.
+  - **Merge into…** in a category's ⋯ menu retires a category you have used. Its charges, plan lines and rules move to the category you pick, with Undo. Delete stays off with a reason.
+  - **Category rules show on the category they file into.** Each category row says its rule with a pencil, and a With rules chip lists them. Before you save a rule it says what it matches now and what Save moves.
+  - **Categories gets a To sort chip** with one row per merchant that has no category. Choose a category and tick Always file here to file its charges and make the rule in one step.
+  - **Trends shows where Wants money goes:** by category and merchant, with each share and how it compares with the average month.
+  - **Try a change on Trends' Needs card** previews A roommate, A cheaper place, A cheaper car or Another way to get around, with Needs before and after. Keep it as a what-if if you like it.
+  - **What-if starters** for A roommate, A cheaper place, A cheaper car and Another way to get around, filled with your own plan lines.
+  - **Offer to raise the parent budget** when you remove a subcategory budget, with one Undo for both.
+  - **Trends' Spent row opens Transactions** on this month's Unplanned charges.
+  - **Outlook and Trends link to each other:** a year opens Trends on its 12 months, and a Trends month heading opens Check-in on that month.
+  - **A copyright line on About,** and Ask us at the end of the sidebar and in the phone More menu.
 
   ### Changed
 
-  - **Categories lists one compact row per category,** opening on the ones in use, with search, Show chips and Undo for add, rename, move, bucket change and delete. A category's bucket is now set here, from its row; Budget Rules links here instead. Categories you have never used show grey, in the list and in every category picker.
-  - **Delete is off for a category plan items use,** and says how many, so deleting it can't leave those plan items without a category.
-  - **A new look:** a blue app bar with the fi-fore name and tagline on every page, all text in Atkinson Hyperlegible Next (bundled, nothing fetched) so look-alike characters like I, l and 1 stay distinct, a cool blue-grey page with soft cards, and new bucket colours: petrol for Needs, deep violet for Wants and orchid for Savings. Colours you picked yourself stay.
-  - **The page name sits in the app bar,** and Days, Month and Year share one period row with steppers and tabs.
-  - **Days opens in tabs:** Cash, Needs review, Ratio and Categories, starting on Needs review while it has items. A large month header says which month it is and how far through it you are.
-  - **Days' Cash is three tiles,** Money in so far, Money out so far and Cash now, each against the plan, with what is still to come listed by date.
-  - **Home answers first:** one sentence on whether the month is on plan, the Cash tiles, and one Needs you list.
-  - **Needs review groups rows by what fi-fore thinks happened:** Match suggested, Looks like a transfer, Off its plan amount and No plan item yet, each row with one main button and an Other menu. A suggested match shows why, with the words and amounts both sides share, and Accept all (N) sits in its group's header.
-  - **Picking a bucket on a row asks** whether it's for every charge in that category or this charge only.
-  - **Transactions uses one compact row** with a status tag in Days' words and one button where there is work. Search, Filters, Sort and Show chips sit at the top, and a link, reload or Back keeps your filters.
-  - **Plan items opens on the lines that need a decision,** on the same compact row, with search, filters, grouping and Undo on delete. Recurring items found in your history now live on this page as From your history.
-  - **Month's old reports moved.** Monthly Dashboard, Monthly Summary, Month in Review, Category Details and the Charges and Cash tabs open Month instead, and one month's Mix opens from How it adds up on Mix by month. Credit View is under Accounts, Monthly Detail opens Transactions for that month and category, and Days > Ratio carries Room to spend.
-  - **Years > Charges lists the year's months** with Coming in, Spending and Saved, each opening that month's plan items.
-  - **Budget History is retired;** the ratio by month is on Month and Years > Mix. Surprises moved to Budget Rules and Time zone to Setup.
-  - **You no longer set a cutover date** when linking a bank. fi-fore works out where your imported history ends at each sync.
-  - **Open bank site opens that account's bank** in the bank browser, and account update actions open the Import window at that account.
-  - **The Overview shows one Net row** instead of three identical ones.
-  - **Closing an account that still holds money asks first.**
-  - **Dialogs keep keyboard focus inside them,** and Escape closes them.
-  - **Tighter security:** the desktop app opens only the request email link, contacts only exact listed hosts, and checks its bank download folder before using it.
+  - **Days, Month and Year are now Check-in, Trends and Outlook** in the sidebar, the phone bar, page titles and links. Old links still work.
+  - **Outlook is one page:** the plan's net worth chart with the 50/30/20 split by year beside it, assumption chips you edit in place, and a row per year that opens to its months. The old lenses, Budget History and Projection Settings open it.
+  - **Outlook's baseline and Where Savings leads follow your plan,** so a line that ends stops counting after its last month. Later years count Income and Expenses the same way as this year.
+  - **Adding a what-if to the plan** asks From which month, says what will change, and offers Undo.
+  - **Accounts opens on your net worth** in one sentence, with cash, investments, cards and loans, then one compact row per account in groups.
+  - **The ratio counts typical spending still to come** for categories with no plan, shown hatched and labelled "typical, not planned". It shrinks as the month's days run out, and leaves out history a past budget already covered.
+  - **Nested budgets count each charge once,** toward its nearest budget. Food's own budget reads "Food, other" when Groceries has its own.
+  - **Needs review groups No plan item yet by category,** with a budget for the group.
+  - **An off-amount row shows Accept beside Update plan,** with the charge, the plan amount and the gap stacked like a sum.
+  - **An ended month's unseen plan items are called Missed.** They are listed but no longer counted in the review totals, tab pill, month picker or Home.
+  - **Importing a folder uses the same steps and check as one file,** with Skip this file, a Rows check per file, and one Undo for the whole folder.
+  - **SimpleFIN is named on every sync surface,** and each problem links to where you fix it.
+  - **Select Transactions ticks only the rows on screen,** not those behind Show N more or in a closed category. The button reads Select transactions.
+  - **Categories groups a vendor's charges** into one merchant even when the month, a reference or a payment tail differs.
 
   ### Fixed
 
-  - **A CSV re-import no longer stores a charge twice** when the bank spells the merchant differently, such as NEIGHBORHOOD GROCER #12 and Neighborhood Grocer. The preview names the stored row it matched.
-  - **Paired transfers no longer count as uncategorized** or appear in the repeat-merchant list.
-  - **An account's Off by compares a statement with the previous one,** so an opening balance no longer reads as a discrepancy.
-  - **Income not yet due reads "N of M deposits arrived"** instead of "short" before payday.
-  - **A category's running total isn't flagged below plan** while the month is still open.
-  - **Home's "N to review" counts a suggested match once,** the same as Days.
-  - **The churn warning shows only on an open month,** when money out passes the cash you started with.
-  - **An overdue card payment isn't taken from cash twice** when the payment already left your bank account.
-  - **A new household's Transactions show the bucket** Days does, not "-".
-  - **A custom bucket's colour shows on rows,** not grey.
-  - **Labels typed before an edit dialog finished loading are kept.**
-  - **An import whose rows were all already stored, or made on first run,** counts as a fresh update for that account.
-  - **Back no longer reloads Home over the page you returned to.**
-  - **Save as image on the Ratio card opens at once** on a busy computer.
-  - **The 32 and 64 pixel app icons are no longer blank** on macOS and Linux.
-  - **The dashboard chart no longer overflows a narrow phone screen.**
-releaseDate: '2026-12-16T18:01:58.928Z'
+  - **Outlook's figures for the current year** no longer read twelve months of income. They show what has come in, been spent and been saved so far, every charge counts, and Savings moves pair month by month.
+  - **A plan item that is only a one-off** no longer leaves its category looking unplanned or over plan.
+  - **Closing a category in Needs review unticks its rows,** so N selected matches what you see.
+  - **Links in the Import window** such as Needs review and See them in Transactions open in the main window instead of showing "Couldn't open that in the main window".
+  - **A phone shows the app at device width,** not a shrunken desktop page.
+  - **Check-in's Set a budget button wraps** on a phone, so a long category name no longer widens the page.
+  - **A failed first-run import says how many rows were imported** instead of claiming nothing was written.
+  - **A failing action now shows its error message** instead of doing nothing, and an unexpected failure shows "Something went wrong. Try again." instead of internal error text, including in bank setup, first run and backup.
+releaseDate: '2026-12-23T05:22:30.689Z'
