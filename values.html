@@ -25,14 +25,30 @@
   <meta name="twitter:image" content="https://fi-fore.com/brand/social-card.png" />
   <meta name="twitter:image:alt" content="fi-fore: Your money plan for tomorrow, checked against today." />
   <style>
-    body { margin: 0; color: var(--text); line-height: 1.6; }
-    main { max-width: 760px; margin: 3rem auto 0; padding: 0 1rem; }
-    h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
-    h2 { font-size: 1.2rem; margin: 0 0 0.35rem; }
+    body { margin: 0; color: var(--text); line-height: 1.6; background: var(--page-bg); }
+    main { max-width: 800px; margin: 0 auto; padding: 2.5rem 1rem 0; }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .intro { color: var(--text-muted); font-size: 1.05rem; max-width: 640px; margin-bottom: 2rem; }
+    h2 { font-size: 1.15rem; margin: 0 0 0.35rem; }
     p { margin: 0 0 0.6rem; }
-    ol { list-style: none; padding: 0; margin: 2rem 0; }
-    .value { border-top: 1px solid var(--border); padding: 1.25rem 0; }
-    .proof-label { color: var(--text-muted); font-size: 0.9rem; }
+    ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+    .value {
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border-left: 4px solid var(--accent);
+    }
+    .value h2 { color: var(--accent-hover); }
+    .value p { color: var(--text-muted); }
+    .value p:first-of-type { color: var(--text); }
+    .proof-label {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
     a { color: var(--accent-hover); }
 /* layout:css */
       @font-face {
@@ -129,10 +145,9 @@
   <!-- /layout:header -->
   <main>
   <h1>What we won&rsquo;t trade</h1>
-  <p>
+  <p class="intro">
     Seven values decide what fi-fore does when two good things conflict. Each
     one says what it means for your household and where you can check it.
-    Where a proof is not there yet, the entry says so.
   </p>
 
   <ol>
@@ -144,7 +159,7 @@
     <li class="value">
       <h2>Facts, not prescriptions</h2>
       <p>fi-fore holds your plan to a clear standard and tells you plainly where you stand against it. What to change, if anything, is your household&rsquo;s call, not ours.</p>
-      <p class="proof-label">Check it: <a class="proof" href="compare.html">the comparison states where others do better, in plain words</a>. In the app, the Budget rules screen shows each reading against its rule.</p>
+      <p class="proof-label">Check it: <a class="proof" href="compare.html">the comparison states where others do better, in plain words</a>. In the app, the Ratio card on Home and Check-in shows each bucket against the 50/30/20 standard; Trends shows where the split is heading.</p>
     </li>
     <li class="value">
       <h2>Honest labels</h2>
@@ -158,13 +173,13 @@
     </li>
     <li class="value">
       <h2>Leaving is trivial</h2>
-      <p>Your data is one plain SQLite file. Save it, open it with any SQLite tool, or move it to another computer, with no export request and no lock-in.</p>
-      <p class="proof-label">Check it: <a class="proof" href="download.html">download the app</a>, then use Backup &amp; Restore to save your database file.</p>
+      <p>Your data is one plain SQLite file. Copy it, open it with any SQLite tool, or move it to another computer. No export request, no conversion, no lock-in &mdash; the file is the data.</p>
+      <p class="proof-label">Check it: <a class="proof" href="download.html">download the app</a>. Setup &rsaquo; Backup &amp; Restore saves the whole database as one file you can take anywhere.</p>
     </li>
     <li class="value">
       <h2>Open by default</h2>
-      <p>Trust comes from being able to read the code, not from our promises. The source will be published under the AGPL-3.0 license, so anyone can inspect what fi-fore does with your data.</p>
-      <p class="proof-label">Check it: <a class="proof" href="compare.html">the open source row</a>. The source is not public yet, so this one cannot be checked today.</p>
+      <p>Trust comes from being able to read the code, not from our promises. The source is published under the AGPL-3.0 license, so anyone can inspect what fi-fore does with your data.</p>
+      <p class="proof-label">Check it: <a class="proof" href="compare.html">the open source row</a>.</p>
     </li>
     <li class="value">
       <h2>We ask, we don&rsquo;t watch</h2>
