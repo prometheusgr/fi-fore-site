@@ -10,12 +10,12 @@
   <link rel="apple-touch-icon" href="/brand/mark-512.png" />
   <!-- /layout:head -->
     <title>fi-fore - Your money plan for tomorrow, checked against today.</title>
-    <meta name="description" content="Catch the unplanned charge while there's time to fix it: each day fi-fore shows which charges you planned, with your 50/30/20 split on the months ahead. On your own computer, and free." />
+    <meta name="description" content="A weekly check-in, a monthly picture, and a years-ahead outlook. Your budget and forecast in one plan, with your 50/30/20 on the months and years ahead. On your own computer, and free." />
     <link rel="canonical" href="https://fi-fore.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="fi-fore" />
     <meta property="og:title" content="fi-fore - Your money plan for tomorrow, checked against today." />
-    <meta property="og:description" content="Catch the unplanned charge while there's time to fix it: each day fi-fore shows which charges you planned, with your 50/30/20 split on the months ahead. On your own computer, and free." />
+    <meta property="og:description" content="A weekly check-in, a monthly picture, and a years-ahead outlook. Your budget and forecast in one plan, with your 50/30/20 on the months and years ahead. On your own computer, and free." />
     <meta property="og:url" content="https://fi-fore.com/" />
     <meta property="og:image" content="https://fi-fore.com/brand/social-card.png" />
     <meta property="og:image:width" content="1200" />
@@ -25,20 +25,16 @@
     <meta name="twitter:image" content="https://fi-fore.com/brand/social-card.png" />
     <meta name="twitter:image:alt" content="fi-fore: Your money plan for tomorrow, checked against today." />
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
+      * { margin: 0; padding: 0; box-sizing: border-box; }
       body {
         line-height: 1.6;
         color: var(--text);
         background: var(--surface);
       }
 
+      /* ── Hero ── */
       .hero {
-        min-height: 80vh;
+        min-height: 70vh;
         display: flex;
         align-items: center;
         background: var(--accent);
@@ -47,315 +43,103 @@
         position: relative;
         overflow: hidden;
       }
+      .hero-container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+      .brand-section { display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem; }
+      .logo-container { width: 120px; height: 120px; flex-shrink: 0; }
+      .logo-bg { width: 100%; height: 100%; }
+      .brand-name { font-size: 4rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+      .brand-tagline { font-size: 1.1rem; margin-top: 0.5rem; font-weight: 400; }
+      .hero h1 { font-size: 2.25rem; font-weight: 700; max-width: 900px; margin-bottom: 1.5rem; line-height: 1.25; }
+      .hero .subheadline { font-size: 1.35rem; max-width: 800px; margin-bottom: 2.5rem; line-height: 1.6; font-weight: 300; }
+      .cta-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+      .btn { padding: 1rem 2rem; font-size: 1.1rem; font-weight: 600; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s; }
+      .btn-primary { background: var(--surface); color: var(--accent-hover); }
+      .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+      .btn-secondary { background: var(--accent); color: var(--text-on-color); border: 2px solid var(--text-on-color); }
+      .btn-secondary:hover { background: var(--accent-hover); }
 
-      .hero-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        position: relative;
-        z-index: 1;
-      }
+      /* ── Sections ── */
+      .section { padding: 3.5rem 2rem; }
+      .section-alt { background: var(--page-bg); }
+      .section-container { max-width: 1000px; margin: 0 auto; }
+      .section-title { font-size: 2.25rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--accent-hover); }
+      .section-subtitle { color: var(--text-muted); font-size: 1.15rem; max-width: 760px; margin-bottom: 0.5rem; line-height: 1.6; }
 
-      .hero h1 {
-        font-size: 2.25rem;
-        font-weight: 700;
-        max-width: 900px;
-        margin-bottom: 1.5rem;
-        line-height: 1.25;
-      }
-
-      .hero .subheadline {
-        font-size: 1.35rem;
-        max-width: 800px;
-        margin-bottom: 2.5rem;
-        line-height: 1.6;
-        font-weight: 300;
-      }
-
-      .brand-section {
-        display: flex;
+      /* ── Collapsible detail sections ── */
+      .job-detail { margin-top: 1rem; border: none; }
+      .job-detail summary {
+        display: inline-flex;
         align-items: center;
-        gap: 2rem;
-        margin-bottom: 2rem;
-      }
-
-      .logo-container {
-        width: 120px;
-        height: 120px;
-        flex-shrink: 0;
-      }
-
-      .logo-bg {
-        width: 100%;
-        height: 100%;
-      }
-
-      .brand-name {
-        font-size: 4rem;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        line-height: 1;
-      }
-
-      .brand-tagline {
-        font-size: 1.1rem;
-        margin-top: 0.5rem;
-        font-weight: 400;
-      }
-
-      .cta-buttons {
-        display: flex;
-        gap: 1rem;
-        flex-wrap: wrap;
-      }
-
-      .btn {
-        padding: 1rem 2rem;
-        font-size: 1.1rem;
-        font-weight: 600;
-        border: none;
-        border-radius: 8px;
+        gap: 0.4rem;
         cursor: pointer;
-        text-decoration: none;
-        display: inline-block;
-        transition: all 0.3s;
-      }
-
-      .btn-primary {
-        background: var(--surface);
+        font-size: 1rem;
+        font-weight: 600;
         color: var(--accent-hover);
-      }
-
-      .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-      }
-
-      .btn-secondary {
-        background: var(--accent);
-        color: var(--text-on-color);
-        border: 2px solid var(--text-on-color);
-      }
-
-      .btn-secondary:hover {
-        background: var(--accent-hover);
-      }
-
-      .section {
-        padding: 5rem 2rem;
-      }
-
-      .section-alt {
-        background: var(--page-bg);
-      }
-
-      .section-container {
-        max-width: 1000px;
-        margin: 0 auto;
-      }
-
-      .section-title {
-        font-size: 2.5rem;
-        font-weight: 700;
-        text-align: center;
-        margin-bottom: 1rem;
-        color: var(--accent-hover);
-      }
-
-      .section-subtitle {
-        text-align: center;
-        color: var(--text-muted);
-        font-size: 1.2rem;
-        max-width: 760px;
-        margin: 0 auto 3rem;
-      }
-
-      .steps {
+        padding: 0.5rem 0;
         list-style: none;
-        counter-reset: step;
-        display: grid;
-        gap: 1.25rem;
+        user-select: none;
       }
-
-      .steps li {
-        counter-increment: step;
-        background: var(--surface);
-        padding: 1.5rem 1.5rem 1.5rem 4.5rem;
-        border-radius: 12px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-        position: relative;
+      .job-detail summary::-webkit-details-marker { display: none; }
+      .job-detail summary::before {
+        content: '\25B8';
+        font-size: 0.85rem;
+        transition: transform 0.2s;
+        display: inline-block;
       }
-
-      .steps li::before {
-        content: counter(step);
-        position: absolute;
-        left: 1.5rem;
-        top: 1.4rem;
-        width: 2rem;
-        height: 2rem;
-        border-radius: 50%;
-        background: var(--accent-hover);
-        color: var(--text-on-color);
-        font-weight: 700;
-        text-align: center;
-        line-height: 2rem;
-      }
-
-      .steps h3,
-      .bucket h3 {
-        font-size: 1.2rem;
-        margin-bottom: 0.4rem;
-      }
-
-      .steps p,
-      .bucket p,
-      .section-note {
-        color: var(--text-muted);
-      }
-
-      .strip {
-        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-        font-size: 0.95rem;
-        background: var(--surface-sunken);
-        padding: 0.1rem 0.4rem;
+      .job-detail[open] summary::before { transform: rotate(90deg); }
+      .job-detail summary:hover { text-decoration: underline; }
+      .job-detail summary:focus-visible {
+        outline: 2px solid var(--accent-hover);
+        outline-offset: 2px;
         border-radius: 4px;
       }
+      .job-detail .detail-content { padding-top: 1rem; }
 
-      .section-note {
-        margin-top: 2rem;
-        text-align: center;
-      }
+      /* ── Feature list ── */
+      .features { list-style: none; display: grid; gap: 1rem; }
+      .features li { background: var(--surface); padding: 1.25rem 1.5rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+      .features h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+      .features p { color: var(--text-muted); margin: 0; }
 
-      .buckets {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.25rem;
-        margin-bottom: 2rem;
-      }
+      /* ── Ratio buckets ── */
+      .buckets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 1.5rem; }
+      .bucket { background: var(--surface); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+      .bucket .share { font-size: 2.25rem; font-weight: 800; color: var(--accent-hover); line-height: 1.1; }
+      .bucket h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+      .bucket p { color: var(--text-muted); }
 
-      .bucket {
-        background: var(--surface);
-        padding: 1.5rem;
-        border-radius: 12px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-      }
+      /* ── Scenario starters ── */
+      .starters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0; }
+      .starter { background: var(--accent-tint); color: var(--accent-hover); padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.9rem; font-weight: 600; }
 
-      .bucket .share {
-        font-size: 2.25rem;
-        font-weight: 800;
-        color: var(--accent-hover);
-        line-height: 1.1;
-      }
+      /* ── Privacy banner ── */
+      .privacy-banner { background: var(--accent); color: var(--text-on-color); text-align: center; padding: 4rem 2rem; }
+      .privacy-banner h2 { font-size: 2.25rem; margin-bottom: 1rem; }
+      .privacy-banner p { font-size: 1.2rem; max-width: 800px; margin: 0 auto 1.25rem; }
+      .privacy-banner a:not(.btn) { color: var(--text-on-color); }
+      .privacy-banner .btn { margin-top: 1rem; }
 
-      .ratio-notes p {
-        margin-bottom: 1rem;
-        color: var(--text-muted);
-      }
+      /* ── Privacy table ── */
+      .table-wrap { overflow-x: auto; }
+      .tier-table { border-collapse: collapse; width: 100%; margin-bottom: 2rem; }
+      .tier-table th, .tier-table td { border: 1px solid var(--border); padding: 0.75rem; text-align: left; vertical-align: top; }
+      .tier-table thead th { background: var(--surface-sunken); }
+      .tier-notes p { margin-bottom: 1rem; color: var(--text-muted); }
 
-      .privacy-banner {
-        background: var(--accent);
-        color: var(--text-on-color);
-        text-align: center;
-        padding: 4rem 2rem;
-      }
-
-      .privacy-banner h2 {
-        font-size: 2.25rem;
-        margin-bottom: 1rem;
-      }
-
-      .privacy-banner p {
-        font-size: 1.2rem;
-        max-width: 800px;
-        margin: 0 auto 1.25rem;
-      }
-
-      .privacy-banner a:not(.btn) {
-        color: var(--text-on-color);
-      }
-
-      .privacy-banner .btn {
-        margin-top: 1rem;
-      }
-
-      .table-wrap {
-        overflow-x: auto;
-      }
-
-      .tier-table {
-        border-collapse: collapse;
-        width: 100%;
-        margin-bottom: 2rem;
-      }
-
-      .tier-table th,
-      .tier-table td {
-        border: 1px solid var(--border);
-        padding: 0.75rem;
-        text-align: left;
-        vertical-align: top;
-      }
-
-      .tier-table thead th {
-        background: var(--surface-sunken);
-      }
-
-      .tier-notes p {
-        margin-bottom: 1rem;
-        color: var(--text-muted);
-      }
+      /* ── Strip (inline code-style) ── */
+      .strip { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.95rem; background: var(--surface-sunken); padding: 0.1rem 0.4rem; border-radius: 4px; }
 
       @media (max-width: 768px) {
-        .hero {
-          padding: 4rem 1rem 3rem;
-        }
-
-        .brand-section {
-          flex-direction: column;
-          text-align: center;
-          gap: 1rem;
-        }
-
-        .logo-container {
-          width: 96px;
-          height: 96px;
-        }
-
-        .brand-name {
-          font-size: 3rem;
-        }
-
-        .brand-tagline {
-          font-size: 0.95rem;
-        }
-
-        .hero h1 {
-          font-size: 1.5rem;
-        }
-
-        .hero .subheadline {
-          font-size: 1.1rem;
-        }
-
-        .section,
-        .privacy-banner {
-          padding: 3rem 1rem;
-        }
-
-        .section-title {
-          font-size: 1.9rem;
-        }
-
-        .buckets {
-          grid-template-columns: 1fr;
-        }
-
-        .steps li {
-          padding: 1.25rem 1rem 1.25rem 3.75rem;
-        }
-
-        .steps li::before {
-          left: 1rem;
-        }
+        .hero { padding: 4rem 1rem 3rem; }
+        .brand-section { flex-direction: column; text-align: center; gap: 1rem; }
+        .logo-container { width: 96px; height: 96px; }
+        .brand-name { font-size: 3rem; }
+        .brand-tagline { font-size: 0.95rem; }
+        .hero h1 { font-size: 1.5rem; }
+        .hero .subheadline { font-size: 1.1rem; }
+        .section, .privacy-banner { padding: 2.5rem 1rem; }
+        .section-title { font-size: 1.9rem; }
+        .buckets { grid-template-columns: 1fr; }
       }
 /* layout:css */
       @font-face {
@@ -462,78 +246,78 @@
             <div class="brand-tagline">Your money plan for tomorrow, checked against today.</div>
           </div>
         </div>
-        <h1>Each day, see which charges you planned and whether the months ahead still balance.</h1>
+        <h1>Your budget and forecast in one plan, checked against every charge, with your 50/30/20 on the months and years ahead.</h1>
         <p class="subheadline">
-          Your needs, wants and savings split (50/30/20), on the plan and the
-          actuals. It runs on your own computer, and it is free.
+          A weekly check-in, a monthly picture, and a years-ahead outlook.
+          It runs on your own computer, and it is free.
         </p>
         <div class="cta-buttons">
           <a href="download.html" class="btn btn-primary">Download fi-fore</a>
-          <a href="#weekly-check-in" class="btn btn-secondary">See the weekly check-in</a>
+          <a href="#check-in" class="btn btn-secondary">See how it works</a>
         </div>
       </div>
     </section>
 
-    <section id="weekly-check-in" class="section section-alt">
+    <section id="check-in" class="section section-alt">
       <div class="section-container">
-        <h2 class="section-title">Catch the unplanned charge while there&rsquo;s time to fix it</h2>
+        <h2 class="section-title">Was this charge planned?</h2>
         <p class="section-subtitle">
-          A budget tells you what you spent; a forecast tells you what your
-          balance will be. fi-fore asks one thing about each charge: was it
-          planned, and is the plan still true?
-        </p>
-        <p class="section-subtitle">
-          Once a week, check what happened against the plan. That habit is
-          the Forward check.
+          A budget tells you what you spent. fi-fore asks a different question
+          about each charge: was it planned, and is the plan still true? Once a
+          week, check what happened against the plan. That habit is the Forward
+          check.
         </p>
 
-        <ol class="steps">
-          <li>
-            <h3>New transactions come in</h3>
-            <p>
-              From your bank through SimpleFIN Bridge, at most once a day, or
-              from a CSV file your bank exports. Rows already stored are flagged
-              as duplicates before you import.
-            </p>
-          </li>
-          <li>
-            <h3>Days says where you stand</h3>
-            <p>
-              The check-in strip at the top of Days reads like
-              <span class="strip">Last reconciled 7 days ago &middot; 4 new &middot; 2 matched to your plan</span>.
-              &ldquo;To look at&rdquo; takes you straight to the charges that
-              need you.
-            </p>
-          </li>
-          <li>
-            <h3>Each charge is matched to the plan</h3>
-            <p>
-              fi-fore suggests the plan item each transaction belongs to, scored
-              by amount, category and description. Confirm them one at a time,
-              or the confident ones together.
-            </p>
-          </li>
-          <li>
-            <h3>A charge that wasn&rsquo;t planned joins the plan</h3>
-            <p>
-              Create Forecast puts it in the plan with the amount filled in and
-              links the charge to it. The ratio moves with it.
-            </p>
-          </li>
-        </ol>
-
-        <p class="section-note">
-          Days holds this month&rsquo;s transactions, each reconciled to its
-          plan item. Month sets the plan against what happened, in aggregate.
-          To walk through it on made-up data first, open the sample household
-          on first run or under Setup.
-        </p>
+        <details class="job-detail">
+          <summary>See how the weekly check-in works</summary>
+          <div class="detail-content">
+            <ul class="features">
+              <li>
+                <h3>Transactions come in from your bank</h3>
+                <p>
+                  Through SimpleFIN Bridge with your own token, or from a CSV
+                  your bank exports. Duplicates are flagged before you import.
+                  Folder import brings several files at once; Undo rolls back an
+                  import that looked wrong.
+                </p>
+              </li>
+              <li>
+                <h3>Each charge is matched to the plan</h3>
+                <p>
+                  fi-fore suggests the plan item each transaction belongs to,
+                  scored by amount, category and description. Confirm the
+                  confident ones together, or one at a time. A charge that
+                  wasn&rsquo;t planned joins the plan in one step, and the ratio
+                  moves with it.
+                </p>
+              </li>
+              <li>
+                <h3>Check-in says where you stand</h3>
+                <p>
+                  The strip at the top reads
+                  <span class="strip">Last check-in 7 days ago &middot; 4 new &middot; 2 matched to your plan</span>.
+                  Needs review groups what happened: matches, transfers,
+                  off-amount surprises, charges with no plan item.
+                </p>
+              </li>
+              <li>
+                <h3>A month ends and fi-fore writes the picture</h3>
+                <p>
+                  The month in review: money in, spent, saved, unplanned against
+                  plan. What ran over, under, or never came. The ratio against
+                  the prior month. Your own note, so the numbers keep their
+                  story.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section id="ratio" class="section">
+    <section id="balance" class="section">
       <div class="section-container">
-        <h2 class="section-title">Know if the vacation fits before you book it</h2>
+        <h2 class="section-title">Does my balance hold?</h2>
         <p class="section-subtitle">
           Needs, wants, savings: your 50/30/20 split, on the plan and the
           actuals. It measures balance, not amount, so it works at any income.
@@ -557,20 +341,106 @@
           </div>
         </div>
 
-        <div class="ratio-notes">
-          <p>
-            The Ratio card on Home and on Days shows Forecast, Current and the
-            50/30/20 Target side by side for the month you are looking at. The
-            Forecast column comes from your plan, so a month&rsquo;s split is
-            there before its charges post.
-          </p>
-          <p>
-            Each figure says how it adds up: open a bucket to see its
-            categories, largest first, each linked to its transactions or plan
-            items. fi-fore states the measure, the standard and the gap. What to
-            do about it is yours to decide.
-          </p>
-        </div>
+        <details class="job-detail">
+          <summary>See how fi-fore tracks your ratio</summary>
+          <div class="detail-content">
+            <ul class="features">
+              <li>
+                <h3>Trends: where the money goes, month over month</h3>
+                <p>
+                  6, 12 or 24 months of your ratio. Where Wants goes by
+                  category and merchant. What is recurring and what is not. How
+                  the split is trending.
+                </p>
+              </li>
+              <li>
+                <h3>Try a change</h3>
+                <p>
+                  Needs taking more than 50%? Trends shows what a roommate, a
+                  cheaper place, a cheaper car or switching to transit would do
+                  to the split&mdash;prefilled from your plan.
+                </p>
+              </li>
+              <li>
+                <h3>Savings goals</h3>
+                <p>
+                  Name a goal with an amount and a date&mdash;a trip, a car, a
+                  down payment. fi-fore shows what it takes each month, how far
+                  along you are, and the month you reach it at the plan&rsquo;s
+                  pace.
+                </p>
+              </li>
+              <li>
+                <h3>How long your cushion lasts</h3>
+                <p>
+                  Cash accounts against the plan&rsquo;s monthly Needs: how
+                  many months you could cover if income stopped, and what makes
+                  it up.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="outlook" class="section section-alt">
+      <div class="section-container">
+        <h2 class="section-title">What do the years ahead look like?</h2>
+        <p class="section-subtitle">
+          Outlook lays out the plan&rsquo;s years: net worth by account, each
+          growing at its own rate, and the year your savings cover your
+          spending. Add a home or a car and see its equity change over time.
+        </p>
+
+        <details class="job-detail">
+          <summary>See what Outlook shows</summary>
+          <div class="detail-content">
+            <ul class="features">
+              <li>
+                <h3>Net worth, stacked by account</h3>
+                <p>
+                  Each account grows at its own rate. Savings accounts earn
+                  interest; a home appreciates; a car depreciates. The chart
+                  shows the total and each account&rsquo;s part.
+                </p>
+              </li>
+              <li>
+                <h3>Account pages</h3>
+                <p>
+                  Each account gets its own page: balance, statements and
+                  transactions. Loans show a payoff timeline. Cards show the
+                  next payment date.
+                </p>
+              </li>
+              <li>
+                <h3>Track things you own</h3>
+                <p>
+                  Add a home or a car with its value and an optional loan. See
+                  its equity, its effect on net worth, and how it changes year
+                  by year.
+                </p>
+              </li>
+              <li>
+                <h3>What-if scenarios</h3>
+                <p>
+                  Model a big decision on your own data, on your own machine,
+                  before you commit. See the effect on your ratio and your net
+                  worth over the next ten years.
+                </p>
+                <div class="starters">
+                  <span class="starter">Roommate</span>
+                  <span class="starter">Cheaper place</span>
+                  <span class="starter">Cheaper car</span>
+                  <span class="starter">Child</span>
+                  <span class="starter">Refinance</span>
+                  <span class="starter">Job loss</span>
+                  <span class="starter">Stopping work</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -578,10 +448,10 @@
       <div class="section-container">
         <h2>Your machine, your database, free</h2>
         <p>
-          The desktop app keeps your data in a database on your own computer,
-          with no copy on fi-fore servers. No fi-fore account, no usage
-          telemetry. Backup &amp; Restore saves the whole database as one file
-          you can take anywhere.
+          The desktop app keeps your data in one SQLite file on your own
+          computer. No fi-fore account, no usage telemetry, no copy on fi-fore
+          servers. Backup &amp; Restore saves the whole database as one file you
+          can take anywhere.
         </p>
         <p>
           The desktop app has no subscription and no paid feature.
@@ -595,58 +465,108 @@
       <div class="section-container">
         <h2 class="section-title">Who can read your money, and for how long</h2>
         <div class="table-wrap">
-        <table class="tier-table">
-          <thead>
-            <tr>
-              <th scope="col">Where it runs</th>
-              <th scope="col">Who can read it</th>
-              <th scope="col">For how long</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Desktop / self-host</th>
-              <td>
-                <strong>Can't read it.</strong> Only you, on hardware you
-                own. No fi-fore account, no usage telemetry, no AI vendor in
-                the path.
-              </td>
-              <td>
-                As long as you keep the file. There is nothing to delete at
-                fi-fore, because there is no copy.
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Hosted (not available yet)</th>
-              <td>
-                <strong>Not built to read it.</strong> We run the server, so
-                we could. Nothing we build collects or reads your data; policy
-                and controls protect it, not math.
-              </td>
-              <td>Until you delete the household, and no longer.</td>
-            </tr>
-          </tbody>
-        </table>
+          <table class="tier-table">
+            <thead>
+              <tr>
+                <th scope="col">Where it runs</th>
+                <th scope="col">Who can read it</th>
+                <th scope="col">For how long</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Desktop / self-host</th>
+                <td>
+                  <strong>Can&rsquo;t read it.</strong> Only you, on hardware
+                  you own. No fi-fore account, no usage telemetry, no AI vendor
+                  in the path.
+                </td>
+                <td>
+                  As long as you keep the file. There is nothing to delete at
+                  fi-fore, because there is no copy.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Hosted (not available yet)</th>
+                <td>
+                  <strong>Not built to read it.</strong> We run the server, so
+                  we could. Nothing we build collects or reads your data; policy
+                  and controls protect it, not math.
+                </td>
+                <td>Until you delete the household, and no longer.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="tier-notes">
-          <p>
-            Desktop and self-host cost some convenience: you run it and back it
-            up. Hosted trades some privacy for convenience: we run it.
-          </p>
-          <p>
-            Bank sync goes through SimpleFIN Bridge with your own token, and
-            you pay SimpleFIN directly. SimpleFIN sees your transactions;
-            fi-fore never sees your bank login. CSV import has no third party
-            at all.
-          </p>
-          <p>
-            The desktop app checks fi-fore&rsquo;s public release page for a
-            newer version. That request carries no household data and no
-            install ID, and you can turn it off in Setup.
-          </p>
-        </div>
+        <details class="job-detail">
+          <summary>How each tier works</summary>
+          <div class="detail-content tier-notes">
+            <p>
+              Desktop and self-host cost some convenience: you run it and back
+              it up. Hosted trades some privacy for convenience: we run it.
+            </p>
+            <p>
+              Bank sync goes through SimpleFIN Bridge with your own token, and
+              you pay SimpleFIN directly. SimpleFIN sees your transactions;
+              fi-fore never sees your bank login. CSV import has no third party
+              at all.
+            </p>
+            <p>
+              The desktop app checks fi-fore&rsquo;s public release page for a
+              newer version. That request carries no household data and no
+              install ID, and you can turn it off in Setup.
+            </p>
+            <p>
+              Setup &rsaquo; <strong>What leaves this machine</strong> lists
+              every destination the app can contact, so you can see before you
+              connect.
+            </p>
+          </div>
+        </details>
       </div>
     </section>
+
+    <section id="try" class="section section-alt">
+      <div class="section-container">
+        <h2 class="section-title">Try it on made-up data first</h2>
+        <p class="section-subtitle">
+          On first run, fi-fore offers a sample household with a year of
+          transactions, a plan and accounts already set up. Walk through the
+          Forward check, the ratio, Trends and Outlook on data that
+          isn&rsquo;t yours, then start your own household when you&rsquo;re
+          ready.
+        </p>
+
+        <ul class="features">
+          <li>
+            <h3>Categories that learn</h3>
+            <p>
+              Change a transaction&rsquo;s category and choose
+              &ldquo;Always do this&rdquo;. Merge categories, set rules, and
+              use the &ldquo;To sort&rdquo; chip to find transactions that need
+              a category.
+            </p>
+          </li>
+          <li>
+            <h3>Source available under AGPL-3.0</h3>
+            <p>
+              Trust comes from being able to read the code, not from promises.
+              The source is published under the AGPL-3.0 license.
+            </p>
+          </li>
+          <li>
+            <h3>Three ways to run it</h3>
+            <p>
+              <strong>Desktop:</strong> the Electron app on Windows, macOS or
+              Linux. <strong>Self-host:</strong> a Docker image or a Home
+              Assistant add-on. <strong>Hosted</strong> (not available yet):
+              we run it for you.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
 <!-- layout:footer -->
     <footer class="site-footer">
     <p>&copy; 2026 fi-fore. Your money plan for tomorrow, checked against today.</p>
@@ -658,7 +578,7 @@
       <a href="/compare.html">How fi-fore compares</a> &middot;
       <a href="/values.html">What we won&rsquo;t trade</a> &middot;
       <a href="/brand.html">Brand kit</a> &middot;
-      <a href="/ask.html">We don't track you, so tell us</a>
+      <a href="/ask.html">We don&rsquo;t track you, so tell us</a>
     </p>
   </footer>
   <!-- /layout:footer -->
