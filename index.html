@@ -10,12 +10,12 @@
   <link rel="apple-touch-icon" href="/brand/mark-512.png" />
   <!-- /layout:head -->
     <title>fi-fore - Your money plan for tomorrow, checked against today.</title>
-    <meta name="description" content="A weekly check-in, a monthly picture, and a years-ahead outlook. Your budget and forecast in one plan, with your 50/30/20 on the months and years ahead. On your own computer, and free." />
+    <meta name="description" content="50/30/20 is your money ratio: needs, wants and savings. See yours for this month and the months ahead, checked against real charges. On your own computer, and free." />
     <link rel="canonical" href="https://fi-fore.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="fi-fore" />
     <meta property="og:title" content="fi-fore - Your money plan for tomorrow, checked against today." />
-    <meta property="og:description" content="A weekly check-in, a monthly picture, and a years-ahead outlook. Your budget and forecast in one plan, with your 50/30/20 on the months and years ahead. On your own computer, and free." />
+    <meta property="og:description" content="50/30/20 is your money ratio: needs, wants and savings. See yours for this month and the months ahead, checked against real charges. On your own computer, and free." />
     <meta property="og:url" content="https://fi-fore.com/" />
     <meta property="og:image" content="https://fi-fore.com/brand/social-card.png" />
     <meta property="og:image:width" content="1200" />
@@ -43,13 +43,12 @@
         position: relative;
         overflow: hidden;
       }
-      .hero-container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+      .hero-container { width: 100%; max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
       .brand-section { display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem; }
       .logo-container { width: 120px; height: 120px; flex-shrink: 0; }
       .logo-bg { width: 100%; height: 100%; }
       .brand-name { font-size: 4rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
-      .brand-tagline { font-size: 1.1rem; margin-top: 0.5rem; font-weight: 400; }
-      .hero h1 { font-size: 2.25rem; font-weight: 700; max-width: 900px; margin-bottom: 1.5rem; line-height: 1.25; }
+      .hero h1 { font-size: 2.6rem; font-weight: 700; max-width: 900px; margin-bottom: 1.5rem; line-height: 1.25; }
       .hero .subheadline { font-size: 1.35rem; max-width: 800px; margin-bottom: 2.5rem; line-height: 1.6; font-weight: 300; }
       .cta-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
       .btn { padding: 1rem 2rem; font-size: 1.1rem; font-weight: 600; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s; }
@@ -101,6 +100,11 @@
       .features h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
       .features p { color: var(--text-muted); margin: 0; }
 
+      /* ── Sample household ── */
+      .sample { display: flex; align-items: center; gap: 2rem; margin-bottom: 1.75rem; }
+      .sample svg { flex: none; }
+      .sample-download { background: var(--accent); color: var(--text-on-color); margin-bottom: 2rem; }
+
       /* ── Ratio buckets ── */
       .buckets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 1.5rem; }
       .bucket { background: var(--surface); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
@@ -134,12 +138,12 @@
         .brand-section { flex-direction: column; text-align: center; gap: 1rem; }
         .logo-container { width: 96px; height: 96px; }
         .brand-name { font-size: 3rem; }
-        .brand-tagline { font-size: 0.95rem; }
-        .hero h1 { font-size: 1.5rem; }
+        .hero h1 { font-size: 1.9rem; }
         .hero .subheadline { font-size: 1.1rem; }
         .section, .privacy-banner { padding: 2.5rem 1rem; }
         .section-title { font-size: 1.9rem; }
         .buckets { grid-template-columns: 1fr; }
+        .sample { flex-direction: column; align-items: flex-start; gap: 1rem; }
       }
 /* layout:css */
       @font-face {
@@ -226,6 +230,7 @@
       <span class="site-divider" aria-hidden="true"></span>
       <p class="site-tagline">Your money plan for tomorrow, checked against today.</p>
       <ul class="site-links">
+        <li><a href="/how-it-works.html">How it works</a></li>
         <li><a href="/index.html#privacy">Privacy</a></li>
         <li><a href="/compare.html">Compare</a></li>
         <li><a href="/values.html">Values</a></li>
@@ -243,17 +248,17 @@
           </div>
           <div>
             <div class="brand-name">fi-fore</div>
-            <div class="brand-tagline">Your money plan for tomorrow, checked against today.</div>
           </div>
         </div>
-        <h1>Your budget and forecast in one plan, checked against every charge, with your 50/30/20 on the months and years ahead.</h1>
+        <h1>Your money plan for tomorrow, checked against today.</h1>
         <p class="subheadline">
-          A weekly check-in, a monthly picture, and a years-ahead outlook.
-          It runs on your own computer, and it is free.
+          50/30/20 is your money ratio: needs, wants and savings. fi-fore shows
+          yours for this month and the months ahead. It runs on your own
+          computer, and it is free.
         </p>
         <div class="cta-buttons">
           <a href="download.html" class="btn btn-primary">Download fi-fore</a>
-          <a href="#check-in" class="btn btn-secondary">See how it works</a>
+          <a href="how-it-works.html" class="btn btn-secondary">See how it works</a>
         </div>
       </div>
     </section>
@@ -528,39 +533,44 @@
 
     <section id="try" class="section section-alt">
       <div class="section-container">
-        <h2 class="section-title">Try it on made-up data first</h2>
-        <p class="section-subtitle">
-          On first run, fi-fore offers a sample household with a year of
-          transactions, a plan and accounts already set up. Walk through the
-          Forward check, the ratio, Trends and Outlook on data that
-          isn&rsquo;t yours, then start your own household when you&rsquo;re
-          ready.
-        </p>
+        <div class="sample">
+          <svg role="img" aria-label="A made-up household" width="120" height="88" viewBox="0 0 120 88" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 42 L60 12 L100 42" stroke="var(--brand)" stroke-width="5"/><path d="M30 40 V78 H90 V40 L60 18 Z" fill="var(--surface)" stroke="var(--brand)" stroke-width="3"/><rect x="42" y="58" width="9" height="12" rx="1" fill="#225c60"/><rect x="55" y="50" width="9" height="20" rx="1" fill="#65398f"/><rect x="68" y="44" width="9" height="26" rx="1" fill="#b55386"/></svg>
+          <div>
+            <h2 class="section-title">See it on a made-up household first</h2>
+            <p class="section-subtitle">
+              On first run, fi-fore offers a sample household with accounts, a
+              plan and about three months of charges. Do a check-in and look
+              ahead before you link a bank or pay for anything. It is kept
+              apart from your own data.
+            </p>
+          </div>
+        </div>
+        <a href="download.html" class="btn sample-download">Download fi-fore</a>
 
         <ul class="features">
           <li>
-            <h3>Categories that learn</h3>
+            <h3>Quick to keep up</h3>
             <p>
-              Change a transaction&rsquo;s category and choose
-              &ldquo;Always do this&rdquo;. Merge categories, set rules, and
-              use the &ldquo;To sort&rdquo; chip to find transactions that need
-              a category.
+              Change a charge&rsquo;s category once, choose &ldquo;Always do
+              this&rdquo;, and later ones follow. The &ldquo;To sort&rdquo;
+              chip finds the few that still need a category.
             </p>
           </li>
           <li>
-            <h3>Source available under AGPL-3.0</h3>
+            <h3>Open and honest</h3>
             <p>
-              Trust comes from being able to read the code, not from promises.
-              The source is published under the AGPL-3.0 license.
+              The source is published under the AGPL-3.0 license, so what we
+              say here can be checked in the code. No usage telemetry, and no
+              paid features.
             </p>
           </li>
           <li>
-            <h3>Three ways to run it</h3>
+            <h3>Runs where you want it</h3>
             <p>
-              <strong>Desktop:</strong> the Electron app on Windows, macOS or
-              Linux. <strong>Self-host:</strong> a Docker image or a Home
-              Assistant add-on. <strong>Hosted</strong> (not available yet):
-              we run it for you.
+              <strong>Desktop:</strong> an app for Windows, macOS or Linux.
+              <strong>Self-host:</strong> a Docker image or a Home Assistant
+              add-on. <strong>Hosted</strong> (not available yet): we run it
+              for you.
             </p>
           </li>
         </ul>

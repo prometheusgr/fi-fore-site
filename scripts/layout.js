@@ -14,6 +14,7 @@ const HEADER = `<header class="site-header">
       <span class="site-divider" aria-hidden="true"></span>
       <p class="site-tagline">Your money plan for tomorrow, checked against today.</p>
       <ul class="site-links">
+        <li><a href="/how-it-works.html">How it works</a></li>
         <li><a href="/index.html#privacy">Privacy</a></li>
         <li><a href="/compare.html">Compare</a></li>
         <li><a href="/values.html">Values</a></li>
@@ -32,7 +33,7 @@ const FOOTER = `<footer class="site-footer">
       <a href="/compare.html">How fi-fore compares</a> &middot;
       <a href="/values.html">What we won&rsquo;t trade</a> &middot;
       <a href="/brand.html">Brand kit</a> &middot;
-      <a href="/ask.html">We don't track you, so tell us</a>
+      <a href="/ask.html">We don&rsquo;t track you, so tell us</a>
     </p>
   </footer>`;
 

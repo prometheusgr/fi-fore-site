@@ -45,12 +45,13 @@ test("home nav, message-3 section and footer link to the values", () => {
   assert.match(html.match(/<section class="privacy-banner">[\s\S]*?<\/section>/)[0], /href="values\.html"/);
 });
 
-test("values page has no images, no prescriptive words, no open-source claim as fact", () => {
+test("values page has no images, no prescriptive words, and names the source license", () => {
   const html = read("values.html").replace(/<!-- layout:header -->[\s\S]*?<!-- \/layout:header -->|\/\* layout:css \*\/[\s\S]*?\/\* \/layout:css \*\//g, "");
   assert.doesNotMatch(html, /<img\b|<svg\b|url\(|<script\b/i);
   const text = html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ");
   assert.doesNotMatch(text, /\b(should|must|best|worst|avoid|beats)\b/i);
-  assert.match(text, /not public yet/);
+  assert.match(text, /published under the AGPL-3\.0 license/);
+  assert.doesNotMatch(text, /not public yet/);
 });
 
 test("no AI value until an AI feature ships, and the count reads seven", () => {
