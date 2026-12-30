@@ -29,6 +29,9 @@ const PALETTE = {
   "--danger": "#c62828",
 };
 
+// The app's 50/30/20 bucket colors and its "matched" green, used in the drawings and the ratio bar.
+const APP_COLORS = ["#225c60", "#65398f", "#b55386", "#2e7d32"];
+
 function luminance(hex) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -50,7 +53,7 @@ test("pages use palette tokens, not ad-hoc colors or gradients", () => {
     const html = read(page).replace(/<!--[\s\S]*?-->/g, "");
     const style = (html.match(/<style>[\s\S]*?<\/style>/) || [""])[0];
     const hexes = (style.match(/#[0-9a-fA-F]{3,8}\b/g) || []).map((h) => h.toLowerCase());
-    for (const hex of hexes) assert.ok(Object.values(PALETTE).includes(hex), `${page}: ${hex} is not a palette value`);
+    for (const hex of hexes) assert.ok([...Object.values(PALETTE), ...APP_COLORS].includes(hex), `${page}: ${hex} is not a palette value`);
     assert.doesNotMatch(style, /gradient/i, `${page} has a gradient`);
     assert.doesNotMatch(style, /\bwhite\b/i, `${page} uses a named color`);
   }

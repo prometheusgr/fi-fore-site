@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-const section = (html.match(/<section\b[^>]*id="privacy"[\s\S]*?<\/section>/) || [""])[0].replace(/\s+/g, " ");
+const section = (html.match(/<section\b[^>]*id="privacy"[\s\S]*?<\/section>/) || [""])[0].replace(/&rsquo;/g, "'").replace(/\s+/g, " ");
 
 test("index has a privacy section", () => {
   assert.ok(section.length > 0);

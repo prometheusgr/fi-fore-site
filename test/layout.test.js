@@ -45,7 +45,7 @@ test("every page carries byte-identical header and footer", () => {
 test("header links Privacy to the home page section from any page", () => {
   const header = block(read("download.html"), "<!-- layout:header -->", "<!-- /layout:header -->");
   assert.match(header, /href="\/index\.html#privacy"/);
-  for (const href of ["/compare.html", "/values.html", "/download.html"]) {
+  for (const href of ["/how-it-works.html", "/compare.html", "/values.html", "/download.html"]) {
     assert.ok(header.includes(`href="${href}"`), href);
   }
   assert.ok(!header.includes("/changelog.html"), "release notes live on Download, not a separate page");
