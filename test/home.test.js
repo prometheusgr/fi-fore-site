@@ -66,9 +66,9 @@ test("home copy passes the voice guard and makes no unmeasured claims", () => {
   assert.doesNotMatch(text, /\bthe only\b|forever|end-to-end|open source today|code-signed installer/i);
 });
 
-test("home body carries no screenshots or third-party images", () => {
+test("home body images are the mark and our own app screenshots, never third-party", () => {
   for (const [, src] of body.matchAll(/<img\b[^>]*src="([^"]+)"/g)) {
-    assert.strictEqual(src, "/brand/mark.svg");
+    assert.match(src, /^\/(brand\/mark\.svg|screenshots\/[a-z-]+\.png)$/);
   }
 });
 

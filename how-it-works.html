@@ -60,6 +60,9 @@
     .btn { display: inline-block; margin-top: 1.5rem; padding: 0.9rem 1.75rem; font-size: 1.05rem; font-weight: 600; border-radius: 8px; text-decoration: none; background: var(--accent); color: var(--text-on-color); }
     .btn:hover { background: var(--accent-hover); }
     .btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+    .shot { margin: 1.75rem 0 0; }
+    .shot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; }
+    .shot figcaption { margin-top: 0.6rem; font-size: 0.95rem; color: var(--text-muted); }
     @media (max-width: 899.98px) {
       .loop { grid-template-columns: 1fr; }
       .step { flex-direction: row; align-items: center; }
@@ -210,6 +213,22 @@
         </li>
         </ol>
         <p class="again"><strong>New charges come in each week, and you check in again.</strong> That keeps the plan true.</p>
+        <figure class="shot">
+          <picture>
+            <source media="(max-width: 640px)" srcset="/screenshots/needs-review-phone.webp" width="322" height="551" type="image/webp">
+            <source srcset="/screenshots/needs-review-desktop.webp" type="image/webp">
+            <img src="/screenshots/needs-review-desktop.png" width="872" height="784" loading="lazy" alt="Needs review in fi-fore: a power bill matched to its plan item, $8.31 more than planned, with an Accept button.">
+          </picture>
+          <figcaption>Needs review: each charge next to the plan item it matches. A made-up household, not a real one.</figcaption>
+        </figure>
+        <figure class="shot">
+          <picture>
+            <source media="(max-width: 640px)" srcset="/screenshots/month-phone.webp" width="350" height="443" type="image/webp">
+            <source srcset="/screenshots/month-desktop.webp" type="image/webp">
+            <img src="/screenshots/month-desktop.png" width="956" height="447" loading="lazy" alt="The Trends chart in fi-fore: past months as solid bars and lines, the months ahead as outlines and dashes, through June.">
+          </picture>
+          <figcaption>Trends: solid is what happened, dashed is the plan ahead. A made-up household, not a real one.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -250,6 +269,14 @@
           </div>
           </div>
         </div>
+        <figure class="shot">
+          <picture>
+            <source media="(max-width: 640px)" srcset="/screenshots/mix-phone.webp" width="350" height="740" type="image/webp">
+            <source srcset="/screenshots/mix-desktop.webp" type="image/webp">
+            <img src="/screenshots/mix-desktop.png" width="916" height="486" loading="lazy" alt="The 50/30/20 screen in fi-fore: one bar for December so far, with needs, wants and savings, above a second bar for the plan.">
+          </picture>
+          <figcaption>Your ratio this month, above the one you planned. A made-up household, not a real one.</figcaption>
+        </figure>
       </div>
     </section>
 
