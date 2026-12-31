@@ -112,6 +112,11 @@
       .bucket h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
       .bucket p { color: var(--text-muted); }
 
+      /* ── App screenshots ── */
+      .shot { margin: 1.75rem 0 0; }
+      .shot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; }
+      .shot figcaption { margin-top: 0.6rem; font-size: 0.95rem; color: var(--text-muted); }
+
       /* ── Scenario starters ── */
       .starters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0; }
       .starter { background: var(--accent-tint); color: var(--accent-hover); padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.9rem; font-weight: 600; }
@@ -273,6 +278,15 @@
           check.
         </p>
 
+        <figure class="shot">
+          <picture>
+            <source media="(max-width: 640px)" srcset="/screenshots/needs-review-phone.webp" width="322" height="551" type="image/webp">
+            <source srcset="/screenshots/needs-review-desktop.webp" type="image/webp">
+            <img src="/screenshots/needs-review-desktop.png" width="872" height="784" loading="lazy" alt="Needs review in fi-fore: a power bill matched to its plan item, $8.31 more than planned, with an Accept button.">
+          </picture>
+          <figcaption>Needs review: each charge next to the plan item it matches. A made-up household, not a real one.</figcaption>
+        </figure>
+
         <details class="job-detail">
           <summary>See how the weekly check-in works</summary>
           <div class="detail-content">
@@ -345,6 +359,15 @@
             <p>The future: retirement, brokerage, an emergency fund.</p>
           </div>
         </div>
+
+        <figure class="shot">
+          <picture>
+            <source media="(max-width: 640px)" srcset="/screenshots/mix-phone.webp" width="350" height="740" type="image/webp">
+            <source srcset="/screenshots/mix-desktop.webp" type="image/webp">
+            <img src="/screenshots/mix-desktop.png" width="916" height="486" loading="lazy" alt="The 50/30/20 screen in fi-fore: one bar for December so far, with needs, wants and savings, above a second bar for the plan.">
+          </picture>
+          <figcaption>Your ratio this month, above the one you planned. A made-up household, not a real one.</figcaption>
+        </figure>
 
         <details class="job-detail">
           <summary>See how fi-fore tracks your ratio</summary>

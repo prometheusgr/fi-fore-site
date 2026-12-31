@@ -39,12 +39,11 @@ test("the no-copy promise covers desktop and self-host only", () => {
   assert.match(text, /about three months of charges/);
 });
 
-test("drawings are inline SVG, named for screen readers, with no images or scripts", () => {
+test("drawings are inline SVG, named for screen readers, and the page has no scripts", () => {
   const drawings = main.match(/<svg\b[^>]*>/g) || [];
   assert.strictEqual(drawings.length, 5);
   for (const svg of drawings) assert.match(svg, /role="img" aria-label="[^"]+"/);
   assert.doesNotMatch(html, /<script\b/i);
-  assert.doesNotMatch(main, /<img\b/i);
 });
 
 test("the page passes the voice guard", () => {
