@@ -6,7 +6,7 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const SITE = "https://fi-fore.com";
 const IMAGE = `${SITE}/brand/social-card.png`;
-const pages = fs.readdirSync(root).filter((f) => f.endsWith(".html") && f !== "404.html");
+const pages = fs.readdirSync(root).filter((f) => f.endsWith(".html") && !["404.html", "compare.html"].includes(f));
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const head = (f) => read(f).split("</head>")[0];
 const meta = (h, attr, name) => {
@@ -75,7 +75,7 @@ test("social card background is the brand blue, not the accent blue (#74)", () =
   assert.doesNotMatch(svg, /#1976d2/i, "no accent blue");
 });
 
-test("sitemap.xml lists every page except 404", () => {
+test("sitemap.xml lists every page except 404 and the compare redirect", () => {
   const xml = read("sitemap.xml");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
   assert.deepStrictEqual(locs, pages.map(urlFor).sort());
