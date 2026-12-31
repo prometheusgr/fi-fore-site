@@ -45,17 +45,27 @@ test("every page carries byte-identical header and footer", () => {
 test("header links Privacy to the home page section from any page", () => {
   const header = block(read("download.html"), "<!-- layout:header -->", "<!-- /layout:header -->");
   assert.match(header, /href="\/index\.html#privacy"/);
-  for (const href of ["/how-it-works.html", "/compare.html", "/values.html", "/download.html"]) {
+  for (const href of ["/how-it-works.html", "/values.html", "/download.html"]) {
     assert.ok(header.includes(`href="${href}"`), href);
   }
   assert.ok(!header.includes("/changelog.html"), "release notes live on Download, not a separate page");
   assert.match(header, /class="site-download"/);
 });
 
-test("footer carries compare, values, ask and the no-trackers line", () => {
+test("footer carries values, ask and the no-trackers line", () => {
   const footer = block(read("values.html"), "<!-- layout:footer -->", "<!-- /layout:footer -->").replace(/\s+/g, " ");
-  for (const href of ["/compare.html", "/values.html", "/ask.html"]) assert.ok(footer.includes(`href="${href}"`), href);
+  for (const href of ["/values.html", "/ask.html"]) assert.ok(footer.includes(`href="${href}"`), href);
   assert.ok(footer.includes("This site uses no trackers, cookies or analytics."));
+});
+
+test("the old compare address redirects home and nothing links to it", () => {
+  const html = read("compare.html");
+  assert.match(html, /<meta http-equiv="refresh" content="0; url=\/" \/>/);
+  assert.match(html, /<meta name="robots" content="noindex" \/>/);
+  assert.match(html.match(/<main>[\s\S]*<\/main>/)[0], /<a href="\/">/);
+  assert.doesNotMatch(html, /<table\b/);
+  for (const page of pages()) assert.doesNotMatch(read(page), /href="[^"]*compare\.html/, page);
+  assert.ok(!read("sitemap.xml").includes("compare.html"));
 });
 
 test("404 page says what happened and links home and to Download", () => {
