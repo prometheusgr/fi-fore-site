@@ -1,24 +1,24 @@
 {
-  "version": "0.16.0",
-  "tag": "v0.16.0",
-  "publishedAt": "2026-12-23T05:31:41.937Z",
+  "version": "0.17.0",
+  "tag": "v0.17.0",
+  "publishedAt": "2026-12-31T04:11:58.779Z",
   "assets": [
     {
-      "name": "fi-fore-0.16.0.AppImage",
-      "size": 139681506,
-      "url": "https://github.com/prometheusgr/fi-fore-site/releases/download/v0.16.0/fi-fore-0.16.0.AppImage",
+      "name": "fi-fore-0.17.0.AppImage",
+      "size": 139742964,
+      "url": "https://github.com/prometheusgr/fi-fore-site/releases/download/v0.17.0/fi-fore-0.17.0.AppImage",
       "platform": "linux"
     },
     {
-      "name": "fi-fore-0.16.0.dmg",
-      "size": 134334463,
-      "url": "https://github.com/prometheusgr/fi-fore-site/releases/download/v0.16.0/fi-fore-0.16.0.dmg",
+      "name": "fi-fore-0.17.0.dmg",
+      "size": 134426551,
+      "url": "https://github.com/prometheusgr/fi-fore-site/releases/download/v0.17.0/fi-fore-0.17.0.dmg",
       "platform": "macos"
     },
     {
-      "name": "fi-fore-0.16.0.exe",
-      "size": 131180736,
-      "url": "https://github.com/prometheusgr/fi-fore-site/releases/download/v0.16.0/fi-fore-0.16.0.exe",
+      "name": "fi-fore-0.17.0.exe",
+      "size": 132124717,
+      "url": "https://github.com/prometheusgr/fi-fore-site/releases/download/v0.17.0/fi-fore-0.17.0.exe",
       "platform": "windows"
     }
   ]
